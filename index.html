@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court Clash — 5 Team Tournament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f14; --panel:#161a22; --panel2:#1d2230; --line:#2a3142;
+  --text:#eef1f7; --muted:#8b93a7; --gold:#f5b942; --green:#3ddc97; --red:#ff6b6b; --blue:#5aa9ff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -200px,#2a2010 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
+header{text-align:center;padding:36px 16px 10px}
+h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(44px,8vw,78px);letter-spacing:3px;margin:0;line-height:1;
+  background:linear-gradient(90deg,#f5b942,#ff8a3d,#f5b942);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:6px;font-size:14px}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:20px auto 8px;padding:0 12px}
+nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+nav button.active{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+main{max-width:1000px;margin:0 auto;padding:12px 14px 60px}
+section{display:none} section.active{display:block}
+h2{font-family:"Bebas Neue";letter-spacing:2px;font-size:30px;margin:22px 0 10px;color:var(--gold)}
+.round{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.round-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.round-title{font:700 15px Inter;letter-spacing:.5px}
+.chip{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.matches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.matches{grid-template-columns:1fr}}
+.match{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.match.done{border-color:#3ddc9755}
+.court{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.side{display:flex;align-items:center;gap:10px;padding:6px 0}
+.side .nm{flex:1;font-weight:600;font-size:15px}
+.side .mem{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.side.win .nm{color:var(--green)}
+.side.win .nm::after{content:" ✓";}
+.side.lose{opacity:.6}
+input.score{width:62px;background:#0d0f14;border:1px solid var(--line);color:var(--text);font:700 18px Inter;text-align:center;padding:8px 4px;border-radius:10px}
+input.score:focus{outline:2px solid var(--gold);border-color:transparent}
+.vs{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 8px;text-align:center;font-size:14px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;background:var(--panel2)}
+td.team{text-align:left;font-weight:600}
+tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+.pts{font-weight:800;color:var(--gold)}
+.note{color:var(--muted);font-size:13px;margin-top:8px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tcard label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:8px 0 4px}
+.tcard input,.settings input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:10px;font:500 14px Inter}
+.settings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.settings label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:10px;font:600 14px Inter;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.btn.red{border-color:#ff6b6b66;color:var(--red)}
+.champ{text-align:center;padding:26px;margin-top:16px;border-radius:18px;background:linear-gradient(135deg,#3a2a08,#1d1606);border:1px solid var(--gold)}
+.champ .big{font-family:"Bebas Neue";font-size:44px;letter-spacing:2px;color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#04140c;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1}
+.tbd{color:var(--muted);font-style:italic;font-weight:500}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">COURT CLASH</h1>
+  <div class="sub" id="subtitle">5 Teams · 2 Courts · League + Playoffs</div>
+</header>
+<nav>
+  <button data-tab="schedule" class="active">📅 Schedule</button>
+  <button data-tab="table">🏆 Points Table</button>
+  <button data-tab="playoffs">🔥 Playoffs</button>
+  <button data-tab="teams">⚙️ Teams & Settings</button>
+</nav>
+<main>
+  <section id="schedule" class="active"></section>
+  <section id="table"></section>
+  <section id="playoffs"></section>
+  <section id="teams"></section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = "court-clash-v1";
+const DEFAULT = {
+  title: "COURT CLASH",
+  start: "18:00",
+  duration: 20,
+  winPts: 2,
+  teams: [
+    { name: "Team Kanyaraasi", emoji: "🔱", members: "Mohin, Gopinath" },
+    { name: "Team Legend",     emoji: "🕶️", members: "Chaitanya, Sriman" },
+    { name: "Team Salaar",     emoji: "💪🏻", members: "Bhairava, Dheeraj" },
+    { name: "Team Baahubali",  emoji: "⚔️", members: "Charan, Rahul" },
+    { name: "Team Paradise",   emoji: "🏏", members: "Anji, Gopi Vinay" }
+  ],
+  scores: {}
+};
+// Round robin for 5 teams: 5 rounds × 2 courts, one team rests each round.
+const ROUNDS = [
+  { rest: 0, games: [[1,4],[2,3]] },
+  { rest: 1, games: [[0,2],[3,4]] },
+  { rest: 2, games: [[1,3],[0,4]] },
+  { rest: 3, games: [[2,4],[0,1]] },
+  { rest: 4, games: [[0,3],[1,2]] }
+];
+
+let S = load();
+function load(){
+  try{
+    if (location.hash.startsWith("#d=")){
+      const s = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      history.replaceState(null,"",location.pathname);
+      localStorage.setItem(KEY, JSON.stringify(s));
+      return s;
+    }
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw);
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T = i => S.teams[i];
+const label = i => i==null ? '<span class="tbd">TBD</span>' : `${esc(T(i).emoji)} ${esc(T(i).name)}<span class="mem">${esc(T(i).members)}</span>`;
+
+function slotTime(slot){
+  const [h,m] = (S.start||"18:00").split(":").map(Number);
+  const t = h*60+m + slot*Number(S.duration||20);
+  const hh = Math.floor(t/60)%24, mm = t%60;
+  const ap = hh>=12?"PM":"AM"; const h12 = ((hh+11)%12)+1;
+  return `${h12}:${String(mm).padStart(2,"0")} ${ap}`;
+}
+function result(id){
+  const s = S.scores[id]; if(!s) return null;
+  const a = s[0], b = s[1];
+  if (a===""||b===""||a==null||b==null||a===b) return null;
+  return { a:+a, b:+b, aWins: +a>+b };
+}
+
+function matchCard(id, court, ta, tb, extra=""){
+  const s = S.scores[id] || ["",""]; const r = (ta!=null&&tb!=null) ? result(id) : null;
+  const cls = w => r ? (w ? "win":"lose") : "";
+  const dis = (ta==null||tb==null) ? "disabled" : "";
+  return `<div class="match ${r?"done":""}">
+    <div class="court"><span>🏟️ Court ${court}</span><span>${extra}</span></div>
+    <div class="side ${cls(r&&r.aWins)}"><div class="nm">${label(ta)}</div><input class="score" inputmode="numeric" data-id="${id}" data-i="0" value="${esc(s[0]??"")}" ${dis}></div>
+    <div class="vs">VS</div>
+    <div class="side ${cls(r&&!r.aWins)}"><div class="nm">${label(tb)}</div><input class="score" inputmode="numeric" data-id="${id}" data-i="1" value="${esc(s[1]??"")}" ${dis}></div>
+  </div>`;
+}
+
+function standings(){
+  const rows = S.teams.map((t,i)=>({i,P:0,W:0,L:0,PF:0,PA:0,Pts:0}));
+  ROUNDS.forEach((r,ri)=>r.games.forEach((g,gi)=>{
+    const res = result(`L${ri}-${gi}`); if(!res) return;
+    const A=rows[g[0]], B=rows[g[1]];
+    A.P++;B.P++; A.PF+=res.a;A.PA+=res.b; B.PF+=res.b;B.PA+=res.a;
+    if(res.aWins){A.W++;B.L++;A.Pts+=+S.winPts}else{B.W++;A.L++;B.Pts+=+S.winPts}
+  }));
+  const h2h=(x,y)=>{ // head to head
+    for(let ri=0;ri<ROUNDS.length;ri++)for(let gi=0;gi<2;gi++){
+      const g=ROUNDS[ri].games[gi], res=result(`L${ri}-${gi}`); if(!res)continue;
+      if(g[0]===x.i&&g[1]===y.i) return res.aWins?-1:1;
+      if(g[0]===y.i&&g[1]===x.i) return res.aWins?1:-1;
+    } return 0;};
+  rows.sort((x,y)=> y.Pts-x.Pts || (y.PF-y.PA)-(x.PF-x.PA) || h2h(x,y) || y.PF-x.PF || x.i-y.i);
+  return rows;
+}
+const leagueDone = () => ROUNDS.every((r,ri)=>r.games.every((g,gi)=>result(`L${ri}-${gi}`)));
+
+function render(){
+  document.getElementById("title").textContent = S.title || "COURT CLASH";
+  // Schedule
+  let h = `<h2>League Stage</h2>`;
+  ROUNDS.forEach((r,ri)=>{
+    h += `<div class="round"><div class="round-head"><div class="round-title">ROUND ${ri+1} · ${slotTime(ri)}</div>
+      <span class="chip">😴 Resting: ${esc(T(r.rest).emoji)} ${esc(T(r.rest).name)}</span></div>
+      <div class="matches">${r.games.map((g,gi)=>matchCard(`L${ri}-${gi}`, gi+1, g[0], g[1], `Match ${ri*2+gi+1}`)).join("")}</div></div>`;
+  });
+  h += `<p class="note">Type a score in both boxes and it saves automatically. A win is worth ${S.winPts} points. Ties on the table are broken by point difference, then head-to-head, then points scored.</p>`;
+  document.getElementById("schedule").innerHTML = h;
+
+  // Table
+  const st = standings();
+  document.getElementById("table").innerHTML = `<h2>Points Table</h2>
+  <table><thead><tr><th>#</th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>L</th><th>For</th><th>Agst</th><th>Diff</th><th>Pts</th></tr></thead><tbody>
+  ${st.map((r,k)=>`<tr class="${k<4?"q":""}"><td>${k+1}</td><td class="team">${esc(T(r.i).emoji)} ${esc(T(r.i).name)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.L}</td><td>${r.PF}</td><td>${r.PA}</td><td>${r.PF-r.PA>0?"+":""}${r.PF-r.PA}</td><td class="pts">${r.Pts}</td></tr>`).join("")}
+  </tbody></table><p class="note">The top 4 teams (gold marker) go to the semi-finals.</p>`;
+
+  // Playoffs
+  const done = leagueDone();
+  const seed = k => done ? st[k].i : null;
+  const s1 = [seed(0),seed(3)], s2 = [seed(1),seed(2)];
+  const w = (id,pair)=>{ const r=result(id); if(!r||pair[0]==null) return null; return r.aWins?pair[0]:pair[1]; };
+  const f = [w("SF1",s1), w("SF2",s2)];
+  const fr = result("F");
+  const champ = (fr && f[0]!=null && f[1]!=null) ? (fr.aWins?f[0]:f[1]) : null;
+  const pslot = ROUNDS.length;
+  document.getElementById("playoffs").innerHTML = `<h2>Playoffs</h2>
+   ${done?"":`<p class="note">The semi-finals fill in by themselves once all 10 league matches have scores.</p>`}
+   <div class="round"><div class="round-head"><div class="round-title">SEMI-FINALS · ${slotTime(pslot)}</div></div>
+   <div class="matches">${matchCard("SF1",1,s1[0],s1[1],"1st vs 4th")}${matchCard("SF2",2,s2[0],s2[1],"2nd vs 3rd")}</div></div>
+   <div class="round"><div class="round-head"><div class="round-title">🏆 FINAL · ${slotTime(pslot+1)}</div></div>
+   <div class="matches">${matchCard("F",1,f[0],f[1],"Winner SF1 vs Winner SF2")}</div></div>
+   ${champ!=null?`<div class="champ"><div>👑 CHAMPIONS 👑</div><div class="big">${esc(T(champ).emoji)} ${esc(T(champ).name)}</div><div class="sub">${esc(T(champ).members)}</div></div>`:""}`;
+
+  // Teams & settings
+  if(!document.getElementById("teams").dataset.built) buildSettings();
+}
+
+function buildSettings(){
+  const el = document.getElementById("teams");
+  el.dataset.built = 1;
+  el.innerHTML = `<h2>Teams</h2><div class="teams">${S.teams.map((t,i)=>`
+    <div class="tcard"><label>Emoji</label><input data-t="${i}" data-k="emoji" value="${esc(t.emoji)}">
+    <label>Team name</label><input data-t="${i}" data-k="name" value="${esc(t.name)}">
+    <label>Players</label><input data-t="${i}" data-k="members" value="${esc(t.members)}"></div>`).join("")}</div>
+   <h2>Settings</h2>
+   <div class="settings">
+     <div><label>Tournament title</label><input data-s="title" value="${esc(S.title)}"></div>
+     <div><label>Start time</label><input type="time" data-s="start" value="${esc(S.start)}"></div>
+     <div><label>Minutes per round</label><input type="number" min="5" data-s="duration" value="${esc(S.duration)}"></div>
+     <div><label>Points for a win</label><input type="number" min="1" data-s="winPts" value="${esc(S.winPts)}"></div>
+   </div>
+   <div class="actions">
+     <button class="btn gold" id="share">🔗 Copy link with current scores</button>
+     <button class="btn" id="export">⬇️ Export backup</button>
+     <button class="btn" id="import">⬆️ Import backup</button>
+     <button class="btn red" id="clear">🧹 Clear all scores</button>
+     <button class="btn red" id="reset">↺ Reset everything</button>
+   </div>
+   <p class="note">Scores are saved in this browser. To show them on someone else's phone, tap <b>Copy link with current scores</b> and send them the link.</p>`;
+  el.addEventListener("input",e=>{
+    const t=e.target;
+    if(t.dataset.t!=null){ S.teams[t.dataset.t][t.dataset.k]=t.value; }
+    else if(t.dataset.s){ S[t.dataset.s]=t.value; }
+    else return;
+    save(); render();
+  });
+  document.getElementById("share").onclick=()=>{
+    const url = location.origin+location.pathname+"#d="+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Link copied!")).catch(()=>prompt("Copy this link:",url));
+  };
+  document.getElementById("export").onclick=()=>{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+    a.download="court-clash-backup.json"; a.click();
+  };
+  document.getElementById("import").onclick=()=>{
+    const i=document.createElement("input"); i.type="file"; i.accept=".json";
+    i.onchange=()=>i.files[0].text().then(x=>{ S=JSON.parse(x); save(); el.dataset.built=""; render(); toast("Imported!"); });
+    i.click();
+  };
+  document.getElementById("clear").onclick=()=>{ if(confirm("Clear all scores?")){ S.scores={}; save(); render(); toast("Scores cleared"); } };
+  document.getElementById("reset").onclick=()=>{ if(confirm("Reset teams, settings and scores?")){ S=JSON.parse(JSON.stringify(DEFAULT)); save(); el.dataset.built=""; render(); toast("Reset done"); } };
+}
+
+document.addEventListener("input",e=>{
+  const t=e.target; if(!t.classList.contains("score")) return;
+  const id=t.dataset.id; S.scores[id]=S.scores[id]||["",""];
+  S.scores[id][+t.dataset.i]=t.value.replace(/\D/g,"");
+  save();
+});
+document.addEventListener("change",e=>{ if(e.target.classList.contains("score")) render(); });
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); document.getElementById(b.dataset.tab).classList.add("active");
+  render();
+});
+render();
+</script>
+</body>
+</html>
