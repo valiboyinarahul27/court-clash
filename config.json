@@ -1,0 +1,6 @@
+{
+  "salt": "K8MXmZLGNspyzWZoVd+Ucw==",
+  "iv": "c70evN9+e8P754GW",
+  "ct": "zXco9xbBFzBfBxHMNmqr7j2BY0Z/+bhgCruroQJegShDkF0MBgA/UgpC6WEu3KkG4oKphv58GJhAv40WHbIt0G1aq0YKL+hz3uZF0tFi1E2pQ5DzSoROcAFqE1qmyBUacKFemdm0osSAhvcoLg==",
+  "note": "Encrypted admin token. Useless without the admin password."
+}
