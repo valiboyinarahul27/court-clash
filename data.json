@@ -1,0 +1,34 @@
+{
+  "title": "COURT CLASH",
+  "start": "18:00",
+  "duration": 20,
+  "winPts": 2,
+  "teams": [
+    {
+      "name": "Team Kanyaraasi",
+      "emoji": "🔱",
+      "members": "Mohin, Gopinath"
+    },
+    {
+      "name": "Team Legend",
+      "emoji": "🕶️",
+      "members": "Chaitanya, Sriman"
+    },
+    {
+      "name": "Team Salaar",
+      "emoji": "💪🏻",
+      "members": "Bhairava, Dheeraj"
+    },
+    {
+      "name": "Team Baahubali",
+      "emoji": "⚔️",
+      "members": "Charan, Rahul"
+    },
+    {
+      "name": "Team Paradise",
+      "emoji": "🏏",
+      "members": "Anji, Gopi Vinay"
+    }
+  ],
+  "scores": {}
+}
