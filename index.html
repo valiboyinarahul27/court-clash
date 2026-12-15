@@ -144,6 +144,7 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 /* ---------- Config ---------- */
 const OWNER = "valiboyinarahul27", REPO = "court-clash", BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 const USERS = {
   viewer: { role: "viewer", hash: "9659eb8e4579bf959d126fd2190e91dc41e9d8e87b87cbeb1e85bc9358168b5a" },
   admin:  { role: "admin",  hash: "3471bf22cb8d24aff01a3153aa65f81e2373f135c19c40379e2e30c30e6a3877" }
@@ -193,7 +194,16 @@ async function deriveKey(pw, salt){
 }
 
 /* ---------- GitHub storage ---------- */
+// Public read without the API's 60-requests-per-hour limit.
+async function rawGet(path){
+  const r = await fetch(RAW + path + "?t=" + Date.now(), { cache: "no-store" });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  return { sha: null, text: await r.text() };
+}
+// Admin read through the API (needs the token; 5000 requests per hour).
 async function ghGet(path, token){
+  if (!token) return rawGet(path);
   const h = { Accept: "application/vnd.github+json" };
   if (token) h.Authorization = "Bearer " + token;
   const r = await fetch(API + path + "?ref=" + BRANCH, { headers: h, cache: "no-cache" });
@@ -211,7 +221,7 @@ async function ghPut(path, text, sha, token, msg){
 }
 
 /* ---------- State ---------- */
-let S = clone(DEFAULT), dataSha = null, ROLE = null, TOKEN = null, dirty = false, saving = false, saveTimer = null;
+let S = clone(DEFAULT), dataSha = null, lastText = null, ROLE = null, TOKEN = null, dirty = false, saving = false, saveTimer = null;
 const isAdmin = () => ROLE === "admin" && !!TOKEN;
 
 function setSync(msg, err){ const el=$("sync"); el.textContent=msg; el.classList.toggle("err",!!err); }
@@ -221,7 +231,8 @@ async function pull(){
   try{
     const f = await ghGet("data.json", TOKEN);
     if (f){
-      if (f.sha !== dataSha){ dataSha = f.sha; const d = JSON.parse(f.text); if (d.version === DEFAULT.version){ S = Object.assign(clone(DEFAULT), d); safeRender(true); } }
+      if (f.sha) dataSha = f.sha;
+      if (f.text !== lastText){ lastText = f.text; const d = JSON.parse(f.text); if (d.version === DEFAULT.version){ S = Object.assign(clone(DEFAULT), d); safeRender(true); } }
     }
     setSync("● Live · updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}));
   }catch(e){ setSync("Can't reach GitHub right now. Retrying…", true); }
@@ -238,7 +249,7 @@ async function push(){
       if (e.status === 409 || e.status === 422){ const f = await ghGet("data.json", TOKEN); dataSha = f ? f.sha : null; dataSha = await ghPut("data.json", text, dataSha, TOKEN, "Update scores"); }
       else throw e;
     }
-    dirty = false; setSync("✓ Saved for everyone");
+    lastText = text; dirty = false; setSync("✓ Saved for everyone");
   }catch(e){
     setSync("Save failed (" + e.message + "). Will retry…", true); toast("Save failed — retrying", true);
     saving = false; saveTimer = setTimeout(push, 5000); return;
@@ -270,7 +281,7 @@ $("loginForm").onsubmit = async e => {
     ROLE = user.role; ss.set("cc_role", ROLE);
     start();
   }catch(err){
-    $("lerr").textContent = err.message.startsWith("GitHub") ? "Couldn't reach GitHub. Check your internet and try again." : "Wrong username or password";
+    $("lerr").textContent = err.message.startsWith("GitHub") ? "Couldn't reach GitHub (" + err.message + "). Wait a minute and try again." : (err.message === "Wrong username or password" ? err.message : "Sign-in failed: " + err.message);
   }
   $("lbtn").disabled = false; $("lbtn").textContent = "Sign in";
 };
