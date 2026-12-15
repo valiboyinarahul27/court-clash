@@ -105,7 +105,7 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 <div id="app">
 <header>
   <h1 id="title">COURT CLASH</h1>
-  <div class="sub">5 Teams · 2 Courts · League + Playoffs</div>
+  <div class="sub">6 Teams · 2 Courts · League + Playoffs</div>
   <div class="userbar">
     <span class="badge" id="roleBadge"></span>
     <span class="sync" id="sync">Loading…</span>
@@ -150,24 +150,30 @@ const USERS = {
 };
 const POLL_MS = 20000;
 const DEFAULT = {
-  title: "COURT CLASH", start: "18:00", duration: 20, winPts: 2,
+  version: 2, title: "COURT CLASH", start: "18:00", duration: 20, winPts: 2,
   teams: [
-    { name: "Team Kanyaraasi", emoji: "🔱", members: "Mohin, Gopinath" },
-    { name: "Team Legend",     emoji: "🕶️", members: "Chaitanya, Sriman" },
-    { name: "Team Salaar",     emoji: "💪🏻", members: "Bhairava, Dheeraj" },
-    { name: "Team Baahubali",  emoji: "⚔️", members: "Charan, Rahul" },
-    { name: "Team Paradise",   emoji: "🏏", members: "Anji, Gopi Vinay" }
+    { name: "Team Arjun Reddy",  emoji: "🔥", members: "Rama Krishna, Gopi Vinay" },
+    { name: "Team Seetharamam",  emoji: "💌", members: "Charan, Chaitanya" },
+    { name: "Team Jersey",       emoji: "🏏", members: "Dheeraj, Nivas" },
+    { name: "Team Kalki",        emoji: "🔱", members: "Akash, Rahul" },
+    { name: "Team Pushpa Raj",   emoji: "🪓", members: "Gopinath, Sriman" },
+    { name: "Team Magadheera",   emoji: "🗡️", members: "K.Sai, Mohin" }
   ],
   scores: {}
 };
-// Round robin for 5 teams: 5 rounds × 2 courts, one team rests each round.
+// Round robin for 6 teams: 15 matches over 8 time slots on 2 courts.
 const ROUNDS = [
-  { rest: 0, games: [[1,4],[2,3]] },
-  { rest: 1, games: [[0,2],[3,4]] },
-  { rest: 2, games: [[1,3],[0,4]] },
-  { rest: 3, games: [[2,4],[0,1]] },
-  { rest: 4, games: [[0,3],[1,2]] }
+  { games: [[1,3],[0,5]] },
+  { games: [[2,3],[1,4]] },
+  { games: [[2,5],[0,4]] },
+  { games: [[3,5],[0,1]] },
+  { games: [[4,5],[1,2]] },
+  { games: [[0,2],[3,4]] },
+  { games: [[1,5],[0,3]] },
+  { games: [[2,4]] }
 ];
+ROUNDS.forEach(r => r.rest = [0,1,2,3,4,5].filter(t => !r.games.some(g => g.includes(t))));
+const LEAGUE_COUNT = ROUNDS.reduce((n,r)=>n+r.games.length,0);
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -215,7 +221,7 @@ async function pull(){
   try{
     const f = await ghGet("data.json", TOKEN);
     if (f){
-      if (f.sha !== dataSha){ dataSha = f.sha; S = Object.assign(clone(DEFAULT), JSON.parse(f.text)); safeRender(true); }
+      if (f.sha !== dataSha){ dataSha = f.sha; const d = JSON.parse(f.text); if (d.version === DEFAULT.version){ S = Object.assign(clone(DEFAULT), d); safeRender(true); } }
     }
     setSync("● Live · updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}));
   }catch(e){ setSync("Can't reach GitHub right now. Retrying…", true); }
@@ -344,7 +350,7 @@ function standings(){
     if(res.aWins){A.W++;B.L++;A.Pts+=+S.winPts}else{B.W++;A.L++;B.Pts+=+S.winPts}
   }));
   const h2h=(x,y)=>{
-    for(let ri=0;ri<ROUNDS.length;ri++)for(let gi=0;gi<2;gi++){
+    for(let ri=0;ri<ROUNDS.length;ri++)for(let gi=0;gi<ROUNDS[ri].games.length;gi++){
       const g=ROUNDS[ri].games[gi], res=result(`L${ri}-${gi}`); if(!res)continue;
       if(g[0]===x.i&&g[1]===y.i) return res.aWins?-1:1;
       if(g[0]===y.i&&g[1]===x.i) return res.aWins?1:-1;
@@ -363,8 +369,8 @@ function render(){
   $("title").textContent = S.title || "COURT CLASH";
   let h = `<h2>League Stage</h2>`;
   ROUNDS.forEach((r,ri)=>{
-    h += `<div class="round"><div class="round-head"><div class="round-title">ROUND ${ri+1} · ${slotTime(ri)}</div>
-      <span class="chip">😴 Resting: ${esc(T(r.rest).emoji)} ${esc(T(r.rest).name)}</span></div>
+    h += `<div class="round"><div class="round-head"><div class="round-title">SLOT ${ri+1} · ${slotTime(ri)}</div>
+      <span class="chip">😴 Resting: ${r.rest.map(t=>esc(T(t).emoji)+" "+esc(T(t).name)).join(", ")}</span></div>
       <div class="matches">${r.games.map((g,gi)=>matchCard(`L${ri}-${gi}`, gi+1, g[0], g[1], `Match ${ri*2+gi+1}`)).join("")}</div></div>`;
   });
   h += `<p class="note">${isAdmin() ? "Type a score in both boxes. It saves for everyone a moment later. " : "Scores refresh by themselves every 20 seconds. "}A win is worth ${esc(S.winPts)} points. Ties on the table are broken by point difference, then head-to-head, then points scored.</p>`;
@@ -385,7 +391,7 @@ function render(){
   const champ = (fr && f[0]!=null && f[1]!=null) ? (fr.aWins?f[0]:f[1]) : null;
   const pslot = ROUNDS.length;
   $("playoffs").innerHTML = `<h2>Playoffs</h2>
-   ${done?"":`<p class="note">The semi-finals fill in by themselves once all 10 league matches have scores.</p>`}
+   ${done?"":`<p class="note">The semi-finals fill in by themselves once all ${LEAGUE_COUNT} league matches have scores.</p>`}
    <div class="round"><div class="round-head"><div class="round-title">SEMI-FINALS · ${slotTime(pslot)}</div></div>
    <div class="matches">${matchCard("SF1",1,s1[0],s1[1],"1st vs 4th")}${matchCard("SF2",2,s2[0],s2[1],"2nd vs 3rd")}</div></div>
    <div class="round"><div class="round-head"><div class="round-title">🏆 FINAL · ${slotTime(pslot+1)}</div></div>
@@ -407,7 +413,7 @@ function buildSettings(){
    <div class="settings">
      <div><label>Tournament title</label><input class="field" data-s="title" value="${esc(S.title)}"></div>
      <div><label>Start time</label><input class="field" type="time" data-s="start" value="${esc(S.start)}"></div>
-     <div><label>Minutes per round</label><input class="field" type="number" min="5" data-s="duration" value="${esc(S.duration)}"></div>
+     <div><label>Minutes per slot</label><input class="field" type="number" min="5" data-s="duration" value="${esc(S.duration)}"></div>
      <div><label>Points for a win</label><input class="field" type="number" min="1" data-s="winPts" value="${esc(S.winPts)}"></div>
    </div>
    <div class="actions">
