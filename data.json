@@ -1,87 +1,40 @@
 {
+  "version": 2,
   "title": "COURT CLASH",
-  "start": "19:00",
-  "duration": "20",
+  "start": "18:00",
+  "duration": 20,
   "winPts": 2,
   "teams": [
     {
-      "name": "Team Salaar",
-      "emoji": "💪🏻",
-      "members": "Bhairava, Dheeraj"
+      "name": "Team Arjun Reddy",
+      "emoji": "🔥",
+      "members": "Rama Krishna, Gopi Vinay"
     },
     {
-      "name": "Team Legend",
-      "emoji": "🕶️",
-      "members": "Chaitanya, Sriman"
+      "name": "Team Akanda",
+      "emoji": "💌",
+      "members": "Charan, Chaitanya"
     },
     {
-      "name": "Team Kanyaraasi",
-      "emoji": "🔱",
-      "members": "Mohin, Gopinath"
-    },
-    {
-      "name": "Team Baahubali",
-      "emoji": "⚔️",
-      "members": "Charan, Rahul"
-    },
-    {
-      "name": "Team Paradise",
+      "name": "Team Jersey",
       "emoji": "🏏",
-      "members": "Anji, Gopi Vinay"
+      "members": "Dheeraj, Nivas"
+    },
+    {
+      "name": "Team Kalki",
+      "emoji": "🔱",
+      "members": "Akash, Rahul"
+    },
+    {
+      "name": "Team Pushpa Raj",
+      "emoji": "🪓",
+      "members": "Gopinath, Sriman"
+    },
+    {
+      "name": "Team Magadheera",
+      "emoji": "🗡️",
+      "members": "K.Sai, Mohin"
     }
   ],
-  "scores": {
-    "L0-1": [
-      "21",
-      "13"
-    ],
-    "L0-0": [
-      "18",
-      "21"
-    ],
-    "L1-0": [
-      "21",
-      "11"
-    ],
-    "L1-1": [
-      "20",
-      "21"
-    ],
-    "L2-0": [
-      "21",
-      "10"
-    ],
-    "L2-1": [
-      "21",
-      "4"
-    ],
-    "L3-1": [
-      "21",
-      "12"
-    ],
-    "L3-0": [
-      "21",
-      "14"
-    ],
-    "L4-0": [
-      "21",
-      "11"
-    ],
-    "L4-1": [
-      "21",
-      "18"
-    ],
-    "SF1": [
-      "21",
-      "6"
-    ],
-    "SF2": [
-      "21",
-      "13"
-    ],
-    "F": [
-      "21",
-      "18"
-    ]
-  }
+  "scores": {}
 }
