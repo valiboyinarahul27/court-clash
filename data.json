@@ -1,113 +1,40 @@
 {
-  "version": 2,
+  "version": 5,
   "title": "COURT CLASH",
   "start": "19:00",
-  "duration": "15",
+  "duration": 12,
   "winPts": 2,
   "teams": [
     {
-      "name": "Team Dragon",
-      "emoji": "🔥",
-      "members": "Rama Krishna, Gopi Vinay"
+      "name": "Team Eega",
+      "emoji": "🪰",
+      "members": "Rahul, K.Sai"
     },
     {
-      "name": "Team Akanda",
-      "emoji": "💌",
-      "members": "Charan, Chaitanya"
-    },
-    {
-      "name": "Team Jersey",
-      "emoji": "🏏",
-      "members": "Dheeraj, Nivas"
+      "name": "Team Bommarillu",
+      "emoji": "🏠",
+      "members": "Sriman, Mohin"
     },
     {
       "name": "Team Dookudu",
-      "emoji": "🔱",
-      "members": "Akash, Rahul"
+      "emoji": "💥",
+      "members": "Akash, Dheeraj"
     },
     {
-      "name": "Team Pushpa",
-      "emoji": "🪓",
-      "members": "Gopinath, Sriman"
+      "name": "Team Ala Vaikunthapurramuloo",
+      "emoji": "🎵",
+      "members": "Charan, Nivas"
     },
     {
-      "name": "Team Animal",
-      "emoji": "🗡️",
-      "members": "K.Sai, Mohin"
+      "name": "Team Yamadonga",
+      "emoji": "😈",
+      "members": "Rama Krishna, Gopi Vinay"
+    },
+    {
+      "name": "Team Athadu",
+      "emoji": "🕶️",
+      "members": "Chaitanya, Gopinath"
     }
   ],
-  "scores": {
-    "L0-0": [
-      "21",
-      "19"
-    ],
-    "L1-0": [
-      "13",
-      "21"
-    ],
-    "L0-1": [
-      "21",
-      "17"
-    ],
-    "L1-1": [
-      "21",
-      "15"
-    ],
-    "L2-0": [
-      "17",
-      "21"
-    ],
-    "L2-1": [
-      "21",
-      "15"
-    ],
-    "L3-0": [
-      "21",
-      "9"
-    ],
-    "L3-1": [
-      "14",
-      "21"
-    ],
-    "L4-0": [
-      "21",
-      "13"
-    ],
-    "L4-1": [
-      "21",
-      "17"
-    ],
-    "L5-1": [
-      "21",
-      "15"
-    ],
-    "L5-0": [
-      "16",
-      "21"
-    ],
-    "L6-1": [
-      "10",
-      "21"
-    ],
-    "L6-0": [
-      "21",
-      "13"
-    ],
-    "L7-0": [
-      "21",
-      "19"
-    ],
-    "SF1": [
-      "19",
-      "21"
-    ],
-    "SF2": [
-      "21",
-      "16"
-    ],
-    "F": [
-      "10",
-      "21"
-    ]
-  }
+  "scores": {}
 }

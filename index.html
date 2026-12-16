@@ -73,6 +73,23 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 .toast.err{background:var(--red);color:#fff}
 .toast.show{opacity:1}
 .tbd{color:var(--muted);font-style:italic;font-weight:500}
+.squads{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.squad{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:.15s}
+.squad:hover{border-color:#f5b94288}
+.squad.sel{border-color:var(--gold);background:linear-gradient(160deg,#2a2010,var(--panel));box-shadow:0 0 0 1px var(--gold)}
+.squad .em{font-size:30px;line-height:1}
+.squad .tn{font-weight:700;font-size:15px;margin:8px 0 6px}
+.squad .pl{font-size:13px;color:var(--muted);line-height:1.6}
+.squad .rec{margin-top:8px;font-size:12px;color:var(--gold);font-weight:700}
+.fixtures{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fx{display:grid;grid-template-columns:88px 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fx:last-child{border-bottom:none}
+.fx .when{font-size:12px;color:var(--muted);line-height:1.5}
+.fx .when b{color:var(--text);font-size:13px}
+.fx .opp{font-weight:600}
+.fx .opp small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.res{font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.res.W{background:#3ddc9722;color:var(--green)} .res.L{background:#ff6b6b22;color:var(--red)} .res.U{background:var(--panel2);color:var(--muted)}
 /* Login */
 #login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
 #login.show{display:flex}
@@ -130,11 +147,13 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
     <button data-tab="schedule" class="active">📅 Schedule</button>
     <button data-tab="table">🏆 Points Table</button>
     <button data-tab="playoffs">🔥 Playoffs</button>
-    <button data-tab="teams" id="teamsTab">⚙️ Teams & Settings</button>
+    <button data-tab="squads">👥 Teams</button>
+    <button data-tab="teams" id="teamsTab">⚙️ Settings</button>
   </nav>
   <section id="schedule" class="active"></section>
   <section id="table"></section>
   <section id="playoffs"></section>
+  <section id="squads"></section>
   <section id="teams"></section>
 </main>
 </div>
@@ -151,14 +170,14 @@ const USERS = {
 };
 const POLL_MS = 20000;
 const DEFAULT = {
-  version: 2, title: "COURT CLASH", start: "18:00", duration: 20, winPts: 2,
+  version: 5, title: "COURT CLASH", start: "19:00", duration: 12, winPts: 2,
   teams: [
-    { name: "Team Arjun Reddy",  emoji: "🔥", members: "Rama Krishna, Gopi Vinay" },
-    { name: "Team Seetharamam",  emoji: "💌", members: "Charan, Chaitanya" },
-    { name: "Team Jersey",       emoji: "🏏", members: "Dheeraj, Nivas" },
-    { name: "Team Kalki",        emoji: "🔱", members: "Akash, Rahul" },
-    { name: "Team Pushpa Raj",   emoji: "🪓", members: "Gopinath, Sriman" },
-    { name: "Team Magadheera",   emoji: "🗡️", members: "K.Sai, Mohin" }
+    { name: "Team Eega",          emoji: "🪰", members: "Rahul, K.Sai" },
+    { name: "Team Bommarillu",    emoji: "🏠", members: "Sriman, Mohin" },
+    { name: "Team Dookudu",       emoji: "💥", members: "Akash, Dheeraj" },
+    { name: "Team Ala Vaikunthapurramuloo", emoji: "🎵", members: "Charan, Nivas" },
+    { name: "Team Yamadonga",     emoji: "😈", members: "Rama Krishna, Gopi Vinay" },
+    { name: "Team Athadu",        emoji: "🕶️", members: "Chaitanya, Gopinath" }
   ],
   scores: {}
 };
@@ -371,6 +390,52 @@ function standings(){
 }
 const leagueDone = () => ROUNDS.every((r,ri)=>r.games.every((g,gi)=>result(`L${ri}-${gi}`)));
 
+function playoffTeams(st){
+  const done = leagueDone();
+  const seed = k => done ? st[k].i : null;
+  const s1 = [seed(0),seed(3)], s2 = [seed(1),seed(2)];
+  const w = (id,pair)=>{ const r=result(id); if(!r||pair[0]==null||pair[1]==null) return null; return r.aWins?pair[0]:pair[1]; };
+  const f = [w("SF1",s1), w("SF2",s2)];
+  const fr = result("F");
+  const champ = (fr && f[0]!=null && f[1]!=null) ? (fr.aWins?f[0]:f[1]) : null;
+  return { done, s1, s2, f, champ };
+}
+function allMatches(st){
+  const out = [];
+  ROUNDS.forEach((r,ri)=>r.games.forEach((g,gi)=>out.push({ id:`L${ri}-${gi}`, stage:`League · Match ${ri*2+gi+1}`, slot:ri, court:gi+1, a:g[0], b:g[1] })));
+  const p = playoffTeams(st), ps = ROUNDS.length;
+  out.push({ id:"SF1", stage:"Semi-final 1", slot:ps, court:1, a:p.s1[0], b:p.s1[1] });
+  out.push({ id:"SF2", stage:"Semi-final 2", slot:ps, court:2, a:p.s2[0], b:p.s2[1] });
+  out.push({ id:"F", stage:"🏆 Final", slot:ps+1, court:1, a:p.f[0], b:p.f[1] });
+  return out;
+}
+let selTeam = 0;
+function renderSquads(st){
+  const pos = {}; st.forEach((r,k)=>pos[r.i]={k:k+1,r});
+  const cards = S.teams.map((t,i)=>`<button class="squad ${i===selTeam?"sel":""}" data-team="${i}">
+      <div class="em">${esc(t.emoji)}</div><div class="tn">${esc(t.name)}</div>
+      <div class="pl">${String(t.members).split(",").map(m=>"🏸 "+esc(m.trim())).join("<br>")}</div>
+      <div class="rec">#${pos[i].k} · ${pos[i].r.W}W ${pos[i].r.L}L · ${pos[i].r.Pts} pts</div></button>`).join("");
+  const t = T(selTeam);
+  const mine = allMatches(st).filter(m => m.a===selTeam || m.b===selTeam);
+  const playoffPending = allMatches(st).filter(m=>m.id.startsWith("SF")).every(m=>m.a==null);
+  const rows = mine.map(m=>{
+    const opp = m.a===selTeam ? m.b : m.a;
+    const r = result(m.id), s = S.scores[m.id]||["",""];
+    const my = m.a===selTeam ? s[0] : s[1], their = m.a===selTeam ? s[1] : s[0];
+    let res = `<span class="res U">Upcoming</span>`;
+    if (r && opp!=null){ const won = (m.a===selTeam) === r.aWins; res = `<span class="res ${won?"W":"L"}">${won?"WON":"LOST"} ${esc(my)}–${esc(their)}</span>`; }
+    return `<div class="fx"><div class="when"><b>${slotTime(m.slot)}</b><br>Court ${m.court}</div>
+      <div class="opp">vs ${opp==null?'<span class="tbd">TBD</span>':esc(T(opp).emoji)+" "+esc(T(opp).name)}<small>${m.stage}${opp!=null?" · "+esc(T(opp).members):""}</small></div>${res}</div>`;
+  }).join("");
+  $("squads").innerHTML = `<h2>Teams</h2><p class="note" style="margin-top:-4px">Tap a team to see all of its matches.</p>
+    <div class="squads">${cards}</div>
+    <h2>${esc(t.emoji)} ${esc(t.name)} · Matches</h2>
+    <div class="fixtures">${rows}</div>
+    ${playoffPending?`<p class="note">Semi-final spots are decided after the league. They'll show here if this team qualifies.</p>`:""}`;
+}
+document.addEventListener("click",e=>{ const c=e.target.closest(".squad"); if(!c) return; selTeam=+c.dataset.team; renderSquads(standings()); });
+
 function safeRender(force){
   const a = document.activeElement;
   if (!force && a && a.tagName === "INPUT" && $("app").contains(a)) return;
@@ -393,13 +458,8 @@ function render(){
   ${st.map((r,k)=>`<tr class="${k<4?"q":""}"><td>${k+1}</td><td class="team">${esc(T(r.i).emoji)} ${esc(T(r.i).name)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.L}</td><td>${r.PF}</td><td>${r.PA}</td><td>${r.PF-r.PA>0?"+":""}${r.PF-r.PA}</td><td class="pts">${r.Pts}</td></tr>`).join("")}
   </tbody></table><p class="note">The top 4 teams (gold marker) go to the semi-finals.</p>`;
 
-  const done = leagueDone();
-  const seed = k => done ? st[k].i : null;
-  const s1 = [seed(0),seed(3)], s2 = [seed(1),seed(2)];
-  const w = (id,pair)=>{ const r=result(id); if(!r||pair[0]==null) return null; return r.aWins?pair[0]:pair[1]; };
-  const f = [w("SF1",s1), w("SF2",s2)];
-  const fr = result("F");
-  const champ = (fr && f[0]!=null && f[1]!=null) ? (fr.aWins?f[0]:f[1]) : null;
+  const { done, s1, s2, f, champ } = playoffTeams(st);
+  renderSquads(st);
   const pslot = ROUNDS.length;
   $("playoffs").innerHTML = `<h2>Playoffs</h2>
    ${done?"":`<p class="note">The semi-finals fill in by themselves once all ${LEAGUE_COUNT} league matches have scores.</p>`}
@@ -424,7 +484,7 @@ function buildSettings(){
    <div class="settings">
      <div><label>Tournament title</label><input class="field" data-s="title" value="${esc(S.title)}"></div>
      <div><label>Start time</label><input class="field" type="time" data-s="start" value="${esc(S.start)}"></div>
-     <div><label>Minutes per slot</label><input class="field" type="number" min="5" data-s="duration" value="${esc(S.duration)}"></div>
+     <div><label>Minutes per slot</label><input class="field" type="number" min="1" data-s="duration" value="${esc(S.duration)}"></div>
      <div><label>Points for a win</label><input class="field" type="number" min="1" data-s="winPts" value="${esc(S.winPts)}"></div>
    </div>
    <div class="actions">
