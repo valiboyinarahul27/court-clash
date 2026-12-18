@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Court Clash — 5 Team Tournament</title>
+<title>Court Clash — Tournaments</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0d0f14; --panel:#161a22; --panel2:#1d2230; --line:#2a3142;
-  --text:#eef1f7; --muted:#8b93a7; --gold:#f5b942; --green:#3ddc97; --red:#ff6b6b; --blue:#5aa9ff;
+  --text:#eef1f7; --muted:#8b93a7; --gold:#f5b942; --green:#3ddc97; --red:#ff6b6b; --blue:#5aa9ff; --purple:#b48cff;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -200px,#2a2010 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
-header{text-align:center;padding:36px 16px 10px;position:relative}
+header{text-align:center;padding:32px 16px 6px}
 h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(44px,8vw,78px);letter-spacing:3px;margin:0;line-height:1;
   background:linear-gradient(90deg,#f5b942,#ff8a3d,#f5b942);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);margin-top:6px;font-size:14px}
@@ -21,55 +21,65 @@ h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(44px,8vw,78px);letter-spa
 .badge{padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.5px}
 .badge.admin{background:#f5b94222;color:var(--gold);border:1px solid #f5b94266}
 .badge.viewer{background:#5aa9ff22;color:var(--blue);border:1px solid #5aa9ff66}
-.sync{color:var(--muted)}
-.sync.err{color:var(--red)}
-.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:500 13px Inter}
-nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:20px auto 8px;padding:0 12px}
-nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 18px;border-radius:999px;font:600 14px Inter;cursor:pointer}
+.sync{color:var(--muted)} .sync.err{color:var(--red)} .sync.warn{color:var(--gold)}
+.linkbtn{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:500 13px Inter;padding:0}
+.banner{max-width:1000px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#b48cff1a;border:1px solid #b48cff66;color:var(--text);display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.banner.show{display:flex}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px auto 8px;padding:0 12px}
+nav button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 16px;border-radius:999px;font:600 14px Inter;cursor:pointer}
 nav button.active{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+nav button.adm{border-style:dashed}
+nav button.adm.active{border-style:solid}
 main{max-width:1000px;margin:0 auto;padding:12px 14px 60px}
 section{display:none} section.active{display:block}
 h2{font-family:"Bebas Neue";letter-spacing:2px;font-size:30px;margin:22px 0 10px;color:var(--gold)}
+h3{font:700 16px Inter;margin:18px 0 8px}
 .round{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 .round-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .round-title{font:700 15px Inter;letter-spacing:.5px}
 .chip{font-size:12px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
-.matches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:700px){.matches{grid-template-columns:1fr}}
+.gtag{font-size:10px;font-weight:800;letter-spacing:1px;padding:2px 7px;border-radius:6px;background:#b48cff22;color:var(--purple);margin-left:6px;vertical-align:middle}
+.matches{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .match{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
 .match.done{border-color:#3ddc9755}
-.court{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.court{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--blue);font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .side{display:flex;align-items:center;gap:10px;padding:6px 0}
 .side .nm{flex:1;font-weight:600;font-size:15px}
 .side .mem{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .side.win .nm{color:var(--green)}
-.side.win .nm::after{content:" ✓";}
+.side.win .nm::after{content:" ✓"}
 .side.lose{opacity:.6}
 input.score{width:62px;background:#0d0f14;border:1px solid var(--line);color:var(--text);font:700 18px Inter;text-align:center;padding:8px 4px;border-radius:10px}
 input.score:focus{outline:2px solid var(--gold);border-color:transparent}
 input.score:disabled{opacity:1;-webkit-text-fill-color:var(--text);border-color:transparent;background:#0d0f1488}
 .vs{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px}
 table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-th,td{padding:12px 8px;text-align:center;font-size:14px;border-bottom:1px solid var(--line)}
+th,td{padding:11px 8px;text-align:center;font-size:14px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;background:var(--panel2)}
 td.team{text-align:left;font-weight:600}
 tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 .pts{font-weight:800;color:var(--gold)}
-.note{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
-.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.note{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.55}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .tcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.tcard label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:8px 0 4px}
+.tcard label,.form label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:8px 0 4px}
 .field{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;font:500 14px Inter}
-.settings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.settings label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+textarea.field{min-height:150px;resize:vertical;line-height:1.5}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.form .wide{grid-column:1/-1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:10px;font:600 14px Inter;cursor:pointer}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:10px;font:600 14px Inter;cursor:pointer;display:inline-block}
 .btn.gold{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.btn.green{background:var(--green);color:#04140c;border-color:var(--green)}
 .btn.red{border-color:#ff6b6b66;color:var(--red)}
+.btn.sm{padding:6px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:wait}
 .champ{text-align:center;padding:26px;margin-top:16px;border-radius:18px;background:linear-gradient(135deg,#3a2a08,#1d1606);border:1px solid var(--gold)}
 .champ .big{font-family:"Bebas Neue";font-size:44px;letter-spacing:2px;color:var(--gold)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#04140c;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#04140c;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
 .toast.err{background:var(--red);color:#fff}
 .toast.show{opacity:1}
 .tbd{color:var(--muted);font-style:italic;font-weight:500}
@@ -90,6 +100,30 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 .fx .opp small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .res{font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
 .res.W{background:#3ddc9722;color:var(--green)} .res.L{background:#ff6b6b22;color:var(--red)} .res.U{background:var(--panel2);color:var(--muted)}
+.hist{display:grid;gap:10px}
+.hcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;color:var(--text);font:inherit;width:100%}
+.hcard:hover{border-color:#f5b94288}
+.hcard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.htitle{font-weight:700;font-size:16px}
+.hdate{color:var(--muted);font-size:13px;margin-top:2px}
+.st{font-size:11px;font-weight:800;letter-spacing:.5px;padding:4px 9px;border-radius:999px;text-transform:uppercase}
+.st.done{background:#3ddc9722;color:var(--green)} .st.live{background:#f5b94222;color:var(--gold)} .st.new{background:var(--panel2);color:var(--muted)} .st.cur{background:#5aa9ff22;color:var(--blue)}
+.hteams{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hteams span{font-size:12px;background:var(--panel2);border:1px solid var(--line);padding:3px 8px;border-radius:999px;color:var(--muted)}
+.hchamp{margin-top:10px;font-size:14px;color:var(--gold);font-weight:700}
+.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:12px}
+.pcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.pcard .r{display:flex;gap:6px;align-items:center}
+.pcard input{background:#0d0f14;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;font:500 14px Inter;width:100%}
+.pcard input.emo{width:52px;text-align:center;flex:none}
+.info{margin-top:12px;padding:12px 14px;border-radius:12px;background:#5aa9ff14;border:1px solid #5aa9ff44;font-size:14px;line-height:1.6}
+.warn{color:var(--gold)} .bad{color:var(--red)}
+.courts{display:grid;gap:8px}
+.crow{display:grid;grid-template-columns:minmax(110px,1.3fr) minmax(110px,1fr) auto minmax(110px,1fr) 64px 40px;gap:8px;align-items:center}
+.crow .to{color:var(--muted);font-size:13px}
+.crow .hrs{color:var(--gold);font-weight:700;font-size:13px;text-align:center}
+@media(max-width:620px){.crow{grid-template-columns:1fr 1fr;}.crow .to{display:none}.crow input[data-k=name]{grid-column:1/-1}}
 /* Login */
 #login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
 #login.show{display:flex}
@@ -101,7 +135,7 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 #setup{display:none} #setup.show{display:block}
 .setup-box{background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:18px;margin:18px 0}
 .setup-box ol{padding-left:20px;line-height:1.8;color:var(--text);font-size:14px}
-.setup-box code{background:var(--panel2);padding:2px 6px;border-radius:6px}
+.setup-box code,.note code{background:var(--panel2);padding:2px 6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -122,17 +156,19 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
 <div id="app">
 <header>
   <h1 id="title">COURT CLASH</h1>
-  <div class="sub">6 Teams · 2 Courts · League + Playoffs</div>
+  <div class="sub" id="subtitle"></div>
   <div class="userbar">
     <span class="badge" id="roleBadge"></span>
     <span class="sync" id="sync">Loading…</span>
+    <button class="linkbtn" id="refresh">Refresh</button>
     <button class="linkbtn" id="logout">Sign out</button>
   </div>
 </header>
+<div class="banner" id="banner"></div>
 <main>
   <div id="setup" class="setup-box">
     <h2 style="margin-top:0">One-time admin setup</h2>
-    <p class="note" style="color:var(--text)">Scores are saved to <code>data.json</code> in your GitHub repository, so every phone sees the same results. To let this page save there, give it a GitHub access token <b>once</b>. The page locks the token with the admin password and stores only the locked copy, so after this you just sign in as admin on any device.</p>
+    <p class="note" style="color:var(--text)">Scores are saved in your GitHub repository, so every phone sees the same results. To let this page save there, give it a GitHub access token <b>once</b>. The page locks the token with the admin password and stores only the locked copy.</p>
     <ol>
       <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--gold)">github.com/settings/personal-access-tokens/new</a></li>
       <li>Token name: <code>court-clash</code> · Expiration: any date after the tournament</li>
@@ -143,59 +179,69 @@ tr.q td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
     <input class="field" id="tok" type="password" placeholder="github_pat_…" autocomplete="off">
     <div class="actions"><button class="btn gold" id="tokSave">Save &amp; finish setup</button></div>
   </div>
-  <nav>
+  <nav id="nav">
     <button data-tab="schedule" class="active">📅 Schedule</button>
     <button data-tab="table">🏆 Points Table</button>
     <button data-tab="playoffs">🔥 Playoffs</button>
     <button data-tab="squads">👥 Teams</button>
-    <button data-tab="teams" id="teamsTab">⚙️ Settings</button>
+    <button data-tab="history">📜 History</button>
+    <button data-tab="newt" class="adm" data-admin="1">➕ New Tournament</button>
+    <button data-tab="settings" class="adm" data-admin="1">⚙️ Settings</button>
   </nav>
   <section id="schedule" class="active"></section>
   <section id="table"></section>
   <section id="playoffs"></section>
   <section id="squads"></section>
-  <section id="teams"></section>
+  <section id="history"></section>
+  <section id="newt"></section>
+  <section id="settings"></section>
 </main>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------- Config ---------- */
+/* ================= Config ================= */
 const OWNER = "valiboyinarahul27", REPO = "court-clash", BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+const INDEX_PATH = "data/index.json";
+const tPath = id => `data/${id}.json`;
 const USERS = {
   viewer: { role: "viewer", hash: "53dee4c072421bd8c95599d5e328b58a747a7d13f0331040ce189bcee8383394" },
   admin:  { role: "admin",  hash: "3471bf22cb8d24aff01a3153aa65f81e2373f135c19c40379e2e30c30e6a3877" }
 };
-const POLL_MS = 20000;
-const DEFAULT = {
-  version: 5, title: "COURT CLASH", start: "19:00", duration: 12, winPts: 2,
-  teams: [
-    { name: "Team Eega",          emoji: "🪰", members: "Rahul, K.Sai" },
-    { name: "Team Bommarillu",    emoji: "🏠", members: "Sriman, Mohin" },
-    { name: "Team Dookudu",       emoji: "💥", members: "Akash, Dheeraj" },
-    { name: "Team Ala Vaikunthapurramuloo", emoji: "🎵", members: "Charan, Nivas" },
-    { name: "Team Yamadonga",     emoji: "😈", members: "Rama Krishna, Gopi Vinay" },
-    { name: "Team Athadu",        emoji: "🕶️", members: "Chaitanya, Gopinath" }
-  ],
-  scores: {}
-};
-// Round robin for 6 teams: 15 matches over 8 time slots on 2 courts.
-const ROUNDS = [
-  { games: [[1,3],[0,5]] },
-  { games: [[2,3],[1,4]] },
-  { games: [[2,5],[0,4]] },
-  { games: [[3,5],[0,1]] },
-  { games: [[4,5],[1,2]] },
-  { games: [[0,2],[3,4]] },
-  { games: [[1,5],[0,3]] },
-  { games: [[2,4]] }
+const DEFAULT_PLAYERS = `1.Rahul
+2.Chaitu
+3.gopi vinay
+4.Anji
+5.Gopinath
+6.Dheeraj
+7.Akash
+8.Rk
+9.Charan
+10.Sriman
+11.Mohin
+12.K.Sai
+13.Niav
+14.Srikanth
+15.Vardhan
+16.Dhanush`;
+const DEFAULT_APART = `Akash, Dheeraj, Rk`;
+// Telugu movie / character names for random team names
+const NAME_POOL = [
+  ["Baahubali","⚔️"],["Bhallaladeva","👑"],["Pushpa","🪓"],["Rangasthalam","🎭"],["Magadheera","🗡️"],["Eega","🪰"],
+  ["Arjun Reddy","🔥"],["Athadu","🕶️"],["Pokiri","😎"],["Sita Ramam","💌"],["Ala Vaikunthapurramuloo","🎵"],["Sye","🏉"],
+  ["Okkadu","🦅"],["Simhadri","🦁"],["Dookudu","💥"],["Gabbar Singh","🤠"],["Khaleja","⚡"],["Devara","🌊"],
+  ["Bommarillu","🏠"],["Hi Nanna","💛"],["Yamadonga","😈"],["Jersey","🏏"],["Kalki","🔱"],["Salaar","💪"],
+  ["Legend","🦸"],["Kanyaraasi","♍"],["Paradise","🌴"],["Sahoo","🏎️"],["OG","🎯"],["Aagadu","🐅"],["Mirchi","🌶️"],
+  ["Temper","🌋"],["Race Gurram","🐎"],["Srimanthudu","🌾"],["Bharat Ane Nenu","🏛️"],["Maharshi","🌄"],
+  ["Janatha Garage","🔧"],["Rudhramadevi","🛡️"],["Vikramarkudu","🚓"],["Chatrapathi","🛕"],["Kick","⚽"],
+  ["Julayi","🎲"],["Khushi","🌈"],["Tholi Prema","❤️"],["Manam","🎞️"],["Fidaa","🌻"],["Geetha Govindam","🎻"],
+  ["Mahanati","🎬"],["Major","🎖️"],["Hanu-Man","🐒"],["Karthikeya","🪔"],["Ee Nagaraniki Emaindi","🏙️"],
+  ["Pelli Choopulu","👀"],["Mirapakay","🫑"],["Businessman","💼"],["Leader","📢"],["Bujjigadu","🐣"],["Darling","💘"]
 ];
-ROUNDS.forEach(r => r.rest = [0,1,2,3,4,5].filter(t => !r.games.some(g => g.includes(t))));
-const LEAGUE_COUNT = ROUNDS.reduce((n,r)=>n+r.games.length,0);
 
-/* ---------- Helpers ---------- */
+/* ================= Helpers ================= */
 const $ = id => document.getElementById(id);
 const te = new TextEncoder(), td = new TextDecoder();
 const b64 = bytes => { let s=""; new Uint8Array(bytes).forEach(c=>s+=String.fromCharCode(c)); return btoa(s); };
@@ -203,82 +249,379 @@ const unb64 = str => Uint8Array.from(atob(str.replace(/\s/g,"")), c=>c.charCodeA
 const toB64Text = txt => b64(te.encode(txt));
 const fromB64Text = s => td.decode(unb64(s));
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const clone = o => JSON.parse(JSON.stringify(o));
-function toast(m, err){ const t=$("toast"); t.textContent=m; t.classList.toggle("err",!!err); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function toast(m, err){ const t=$("toast"); t.textContent=m; t.classList.toggle("err",!!err); t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),2600); }
 const ss = { get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}, del:k=>{try{sessionStorage.removeItem(k)}catch(e){}} };
 async function sha256hex(s){ const h=await crypto.subtle.digest("SHA-256", te.encode(s)); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
 async function deriveKey(pw, salt){
   const base = await crypto.subtle.importKey("raw", te.encode(pw), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:250000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
 }
+const istDate = d => new Date(d).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const todayIST = () => istDate(Date.now());
+function fmtDate(id){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(id||""); if(!m) return id||"";
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("en-IN",{weekday:"short", day:"numeric", month:"short", year:"numeric"});
+}
+const toMin = hhmm => { const [h,m]=(hhmm||"0:0").split(":").map(Number); return h*60+m; };
+function fmtTime(mins){ const hh=Math.floor(mins/60)%24, mm=Math.round(mins%60); const ap=hh>=12?"PM":"AM"; return `${((hh+11)%12)+1}:${String(mm).padStart(2,"0")} ${ap}`; }
 
-/* ---------- GitHub storage ---------- */
-// Public read without the API's 60-requests-per-hour limit.
-async function rawGet(path){
+/* ================= GitHub storage ================= */
+// Viewers read through the GitHub API, which is always up to date. GitHub allows 60 of these an hour
+// per internet connection, so the page paces itself and, only if that allowance runs out, falls back
+// to GitHub's file server, which can be up to about 5 minutes behind.
+const rate = { remaining: 60, reset: 0 };
+const apiBudgetOk = () => !!TOKEN || rate.remaining > 6 || Date.now()/1000 > rate.reset;
+async function readFile(path){
+  if (apiBudgetOk()){
+    try{
+      const h = { Accept: "application/vnd.github+json" };
+      if (TOKEN) h.Authorization = "Bearer " + TOKEN;
+      const r = await fetch(API + path + "?ref=" + BRANCH, { headers: h, cache: "no-store" });
+      if (!TOKEN){
+        const rem = r.headers.get("x-ratelimit-remaining"), rs = r.headers.get("x-ratelimit-reset");
+        if (rem != null){ rate.remaining = +rem; rate.reset = +rs; }
+      }
+      if (r.status === 404) return null;
+      if (r.ok){ const j = await r.json(); return { text: fromB64Text(j.content), sha: j.sha, fresh: true }; }
+      if (TOKEN){ const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+      if (r.status === 403 || r.status === 429){ rate.remaining = 0; if (rate.reset < Date.now()/1000) rate.reset = Date.now()/1000 + 900; }
+    }catch(e){ if (TOKEN) throw e; }
+  }
   const r = await fetch(RAW + path + "?t=" + Date.now(), { cache: "no-store" });
   if (r.status === 404) return null;
   if (!r.ok) throw new Error("GitHub " + r.status);
-  return { sha: null, text: await r.text() };
+  return { text: await r.text(), sha: null, fresh: false };
 }
-// Admin read through the API (needs the token; 5000 requests per hour).
-async function ghGet(path, token){
-  if (!token) return rawGet(path);
-  const h = { Accept: "application/vnd.github+json" };
-  if (token) h.Authorization = "Bearer " + token;
-  const r = await fetch(API + path + "?ref=" + BRANCH, { headers: h, cache: "no-cache" });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error("GitHub " + r.status);
-  const j = await r.json();
-  return { sha: j.sha, text: fromB64Text(j.content) };
-}
-async function ghPut(path, text, sha, token, msg){
-  const body = { message: msg, content: toB64Text(text), branch: BRANCH };
-  if (sha) body.sha = sha;
-  const r = await fetch(API + path, { method: "PUT", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
-  return (await r.json()).content.sha;
+async function writeFile(path, text, sha, msg){
+  const put = async s => {
+    const body = { message: msg, content: toB64Text(text), branch: BRANCH };
+    if (s) body.sha = s;
+    const r = await fetch(API + path, { method: "PUT", headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok){ const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+    return (await r.json()).content.sha;
+  };
+  try { return await put(sha); }
+  catch(e){
+    if (e.status !== 409 && e.status !== 422) throw e;
+    const f = await readFile(path);           // the file changed since we read it: use the latest version id and retry
+    return await put(f ? f.sha : null);
+  }
 }
 
-/* ---------- State ---------- */
-let S = clone(DEFAULT), dataSha = null, lastText = null, ROLE = null, TOKEN = null, dirty = false, saving = false, saveTimer = null;
+/* ================= State ================= */
+let ROLE = null, TOKEN = null;
+let INDEX = null, INDEX_SHA = null, LEGACY = false;
+let VIEW_ID = null, T = null, T_SHA = null, T_TEXT = null, followCurrent = true;
+let dirty = false, saving = false, saveTimer = null, pollTimer = null, pollN = 0;
+let selTeam = 0, draft = null;
 const isAdmin = () => ROLE === "admin" && !!TOKEN;
+function setSync(msg, cls){ const el=$("sync"); el.textContent=msg; el.className = "sync" + (cls ? " "+cls : ""); }
 
-function setSync(msg, err){ const el=$("sync"); el.textContent=msg; el.classList.toggle("err",!!err); }
-
-async function pull(){
-  if (dirty || saving) return;
-  try{
-    const f = await ghGet("data.json", TOKEN);
-    if (f){
-      if (f.sha) dataSha = f.sha;
-      if (f.text !== lastText){ lastText = f.text; const d = JSON.parse(f.text); if (d.version === DEFAULT.version){ S = Object.assign(clone(DEFAULT), d); safeRender(true); } }
-    }
-    setSync("● Live · updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}));
-  }catch(e){ setSync("Can't reach GitHub right now. Retrying…", true); }
+/* ================= Tournament model ================= */
+// data/<id>.json = { schema:2, id, title, date, start, end, courts, winPts, format:"league"|"groups",
+//   teams:[{name,emoji,members,group?}], matches:[{id,stage,group?,slot,court,a,b,no?}], scores:{id:[a,b]} }
+const LEGACY5 = [[[1,4],[2,3]],[[0,2],[3,4]],[[1,3],[0,4]],[[2,4],[0,1]],[[0,3],[1,2]]];
+const LEGACY6 = [[[1,3],[0,5]],[[2,3],[1,4]],[[2,5],[0,4]],[[3,5],[0,1]],[[4,5],[1,2]],[[0,2],[3,4]],[[1,5],[0,3]],[[2,4]]];
+function fromLegacy(d, id){
+  const R = d.teams.length === 5 ? LEGACY5 : LEGACY6;
+  const matches = [];
+  R.forEach((games,ri)=>games.forEach((g,gi)=>matches.push({ id:`L${ri}-${gi}`, stage:"league", slot:ri, court:gi+1, a:g[0], b:g[1], no:ri*2+gi+1 })));
+  matches.push({ id:"SF1", stage:"SF1", slot:R.length, court:1 }, { id:"SF2", stage:"SF2", slot:R.length, court:2 }, { id:"F", stage:"F", slot:R.length+1, court:1 });
+  const dur = Number(d.duration||20), start = d.start || "18:00";
+  const endMin = toMin(start) + dur*(R.length+2);
+  return { schema:2, id, title: (!d.title || d.title==="COURT CLASH") ? "Court Clash" : d.title, date: id==="legacy" ? "" : id,
+    start, end: `${String(Math.floor(endMin/60)%24).padStart(2,"0")}:${String(endMin%60).padStart(2,"0")}`,
+    courts:2, winPts: Number(d.winPts||2), format:"league", teams: d.teams, matches, scores: d.scores || {} };
 }
-function queueSave(){ dirty = true; setSync("Unsaved changes…"); clearTimeout(saveTimer); saveTimer = setTimeout(push, 1200); }
-async function push(){
-  if (!isAdmin()) return;
-  if (saving){ clearTimeout(saveTimer); saveTimer = setTimeout(push, 800); return; }
-  saving = true; setSync("Saving…");
-  const text = JSON.stringify(S, null, 2);
-  try{
-    try{ dataSha = await ghPut("data.json", text, dataSha, TOKEN, "Update scores"); }
-    catch(e){
-      if (e.status === 409 || e.status === 422){ const f = await ghGet("data.json", TOKEN); dataSha = f ? f.sha : null; dataSha = await ghPut("data.json", text, dataSha, TOKEN, "Update scores"); }
-      else throw e;
+const normalize = (d, id) => d && d.schema >= 2 ? d : fromLegacy(d, id);
+
+function result(t, id){
+  const s = t.scores[id]; if(!s) return null;
+  const a = s[0], b = s[1];
+  if (a===""||b===""||a==null||b==null||+a===+b) return null;
+  return { a:+a, b:+b, aWins: +a>+b };
+}
+const leagueMatches = t => t.matches.filter(m=>m.stage==="league");
+const totalSlots = t => Math.max(...t.matches.map(m=>m.slot)) + 1;
+function slotMinutes(t){
+  const span = toMin(t.end) - toMin(t.start);
+  if (t.end && span > 0) return Math.max(1, Math.floor(span / totalSlots(t)));
+  return Number(t.duration || 15);
+}
+const slotTime = (t, slot) => fmtTime(toMin(t.start) + slot*slotMinutes(t));
+// Newer tournaments store each match's own start time (minutes after midnight) and a list of courts with their own hours.
+const matchLen = t => t.matchMin || slotMinutes(t);
+const matchStart = (t, m) => m.start != null ? m.start : toMin(t.start) + m.slot*slotMinutes(t);
+const courtName = (t, c) => (t.courtList && t.courtList[c-1] && t.courtList[c-1].name) || `Court ${c}`;
+const nCourts = t => t.courtList ? t.courtList.length : t.courts;
+const tStart = t => Math.min(...t.matches.map(m=>matchStart(t,m)));
+const tEnd = t => Math.max(...t.matches.map(m=>matchStart(t,m))) + matchLen(t);
+const hhmm = mins => `${String(Math.floor(mins/60)%24).padStart(2,"0")}:${String(mins%60).padStart(2,"0")}`;
+const courtHoursText = list => list.map(c=>`${c.name}: ${fmtTime(toMin(c.start))}–${fmtTime(toMin(c.end))}`).join(" · ");
+const groupsOf = t => t.format === "groups" ? ["A","B"] : [null];
+
+function standings(t, group){
+  const idx = t.teams.map((x,i)=>i).filter(i => group==null || t.teams[i].group === group);
+  const rows = {}; idx.forEach(i=>rows[i]={i,P:0,W:0,L:0,PF:0,PA:0,Pts:0});
+  const lm = leagueMatches(t).filter(m => group==null || m.group === group);
+  lm.forEach(m=>{
+    const r = result(t, m.id); if(!r || !rows[m.a] || !rows[m.b]) return;
+    const A=rows[m.a], B=rows[m.b];
+    A.P++;B.P++; A.PF+=r.a;A.PA+=r.b; B.PF+=r.b;B.PA+=r.a;
+    if(r.aWins){A.W++;B.L++;A.Pts+=+t.winPts}else{B.W++;A.L++;B.Pts+=+t.winPts}
+  });
+  const h2h=(x,y)=>{ for(const m of lm){ const r=result(t,m.id); if(!r) continue;
+    if(m.a===x.i&&m.b===y.i) return r.aWins?-1:1; if(m.a===y.i&&m.b===x.i) return r.aWins?1:-1; } return 0; };
+  return Object.values(rows).sort((x,y)=> y.Pts-x.Pts || (y.PF-y.PA)-(x.PF-x.PA) || h2h(x,y) || y.PF-x.PF || x.i-y.i);
+}
+const leagueDone = t => leagueMatches(t).every(m=>result(t,m.id));
+function playoffTeams(t){
+  const done = leagueDone(t);
+  const hasSemis = t.matches.some(m=>m.id==="SF1");
+  let s1=[null,null], s2=[null,null], f=[null,null];
+  if (done){
+    if (t.format === "groups"){ const A=standings(t,"A"), B=standings(t,"B"); s1=[A[0].i,B[1].i]; s2=[B[0].i,A[1].i]; }
+    else { const st=standings(t); if (hasSemis){ s1=[st[0].i,st[3].i]; s2=[st[1].i,st[2].i]; } else f=[st[0].i, st[1]?st[1].i:null]; }
+  }
+  const win=(id,p)=>{ const r=result(t,id); if(!r||p[0]==null||p[1]==null) return null; return r.aWins?p[0]:p[1]; };
+  if (hasSemis) f = [win("SF1",s1), win("SF2",s2)];
+  const fr = result(t,"F");
+  const champ = (fr && f[0]!=null && f[1]!=null) ? (fr.aWins?f[0]:f[1]) : null;
+  return { done, hasSemis, s1, s2, f, champ };
+}
+function matchTeams(t, m, p){
+  if (m.stage === "league") return [m.a, m.b];
+  p = p || playoffTeams(t);
+  return m.id==="SF1" ? p.s1 : m.id==="SF2" ? p.s2 : p.f;
+}
+const stageLabel = m => m.stage==="league" ? `Match ${m.no}` + (m.group?` · Group ${m.group}`:"") : m.id==="SF1" ? "Semi-final 1" : m.id==="SF2" ? "Semi-final 2" : "🏆 Final";
+function summary(t){
+  const p = playoffTeams(t), played = t.matches.filter(m=>result(t,m.id)).length;
+  return { id:t.id, title:t.title, date:t.date, file:tPath(t.id),
+    teams: t.teams.map(x=>`${x.emoji} ${x.name}`), names: t.teams.map(x=>x.name),
+    champion: p.champ!=null ? `${t.teams[p.champ].emoji} ${t.teams[p.champ].name} (${t.teams[p.champ].members})` : null,
+    status: p.champ!=null ? "Completed" : played ? "In progress" : "Not started",
+    played: `${played}/${t.matches.length}` };
+}
+
+/* ================= Scheduling ================= */
+function roundRobin(ids){
+  const list = ids.slice(); if (list.length % 2) list.push(null);
+  const n = list.length, rounds = [];
+  for (let r=0; r<n-1; r++){
+    const games = [];
+    for (let i=0;i<n/2;i++){ const a=list[i], b=list[n-1-i]; if(a!=null && b!=null) games.push(r%2 ? [b,a] : [a,b]); }
+    rounds.push(games);
+    list.splice(1, 0, list.pop());
+  }
+  return rounds;
+}
+function leagueQueue(teams, format){
+  const groups = format==="groups" ? ["A","B"].map(g=>teams.map((x,i)=>i).filter(i=>teams[i].group===g)) : [teams.map((x,i)=>i)];
+  const rr = groups.map(roundRobin), maxR = Math.max(...rr.map(r=>r.length));
+  const queue = [];
+  for (let r=0;r<maxR;r++) rr.forEach((rounds,gi)=>(rounds[r]||[]).forEach(([a,b])=>queue.push({ a, b, group: format==="groups" ? "AB"[gi] : undefined })));
+  return queue;
+}
+// Place every match on a court inside that court's hours. Teams never play two matches at once, and
+// where possible a team gets a break between matches. Semi-finals start after the last league match,
+// and the Final after both semi-finals. Returns null if it doesn't fit with matches of d minutes.
+function tryPlan(queue, nTeams, courts, d, strictEnd){
+  const end = courts.map(c=>strictEnd ? toMin(c.end) : Infinity);
+  const next = courts.map(c=>toMin(c.start));
+  const fits = (i, t) => t + d <= end[i];
+  const busy = {}, q = queue.slice(), out = []; let no = 0, guard = 0;
+  while (q.length){
+    if (++guard > 10000) return null;
+    let t = Infinity; next.forEach((n,i)=>{ if (fits(i,n)) t = Math.min(t,n); });
+    if (t === Infinity) return null;
+    const cs = next.map((n,i)=>i).filter(i=>next[i]===t && fits(i,t));
+    const used = new Set();
+    for (const i of cs){
+      let pick = -1;
+      for (const strict of [true,false]){
+        pick = q.findIndex(m => !used.has(m.a) && !used.has(m.b) && (busy[m.a]??-1) <= t && (busy[m.b]??-1) <= t && (!strict || ((busy[m.a]??-1) < t && (busy[m.b]??-1) < t)));
+        if (pick >= 0) break;
+      }
+      if (pick < 0){ const waits = Object.values(busy).filter(v=>v>t); next[i] = waits.length ? Math.min(...waits) : t + d; continue; }
+      const m = q.splice(pick,1)[0]; used.add(m.a); used.add(m.b);
+      busy[m.a] = busy[m.b] = t + d;
+      no++; const o = { id:"M"+no, stage:"league", start:t, court:i+1, a:m.a, b:m.b, no }; if (m.group) o.group = m.group; out.push(o);
+      next[i] = t + d;
     }
-    lastText = text; dirty = false; setSync("✓ Saved for everyone");
+  }
+  const lgEnd = out.length ? Math.max(...out.map(m=>m.start)) + d : Math.min(...next);
+  const place = after => { let best = null; next.forEach((n,i)=>{ const st = Math.max(n, after); if (fits(i,st) && (!best || st < best.t)) best = { i, t: st }; }); if (best) next[best.i] = best.t + d; return best; };
+  const po = [];
+  if (nTeams >= 4){
+    const a = place(lgEnd); if (!a) return null; po.push({ id:"SF1", stage:"SF1", start:a.t, court:a.i+1 });
+    const b = place(lgEnd); if (!b) return null; po.push({ id:"SF2", stage:"SF2", start:b.t, court:b.i+1 });
+    const f = place(Math.max(a.t, b.t) + d); if (!f) return null; po.push({ id:"F", stage:"F", start:f.t, court:f.i+1 });
+  } else { const f = place(lgEnd); if (!f) return null; po.push({ id:"F", stage:"F", start:f.t, court:f.i+1 }); }
+  return out.concat(po);
+}
+// Works out the longest match length (in whole minutes) that fits, unless a fixed length is given.
+function planMatches(teams, format, courts, fixedLen){
+  courts = courts.filter(c => toMin(c.end) > toMin(c.start));
+  if (!courts.length) return { matches: null, len: 0, fits: false, courts };
+  const queue = leagueQueue(teams, format), n = teams.length;
+  if (fixedLen){
+    const m = tryPlan(queue, n, courts, fixedLen, true);
+    return m ? { matches: m, len: fixedLen, fits: true, courts } : { matches: tryPlan(queue, n, courts, fixedLen, false), len: fixedLen, fits: false, courts };
+  }
+  const total = courts.reduce((s,c)=>s + toMin(c.end) - toMin(c.start), 0), count = queue.length + (n>=4 ? 3 : 1);
+  for (let d = Math.max(5, Math.floor(total / count)); d >= 5; d--){ const m = tryPlan(queue, n, courts, d, true); if (m) return { matches: m, len: d, fits: true, courts }; }
+  return { matches: tryPlan(queue, n, courts, 10, false), len: 10, fits: false, courts };
+}
+const resolveFormat = (f, n) => n < 6 ? "league" : f === "auto" ? (n >= 8 ? "groups" : "league") : f;
+
+/* ================= Team builder ================= */
+function parsePlayers(text){
+  const seen = new Set(), out = [], dups = [];
+  text.split(/[\n,]+/).map(s=>s.replace(/^\s*\d+\s*[.)\-:]\s*/,"").trim()).filter(Boolean).forEach(p=>{
+    const k = p.toLowerCase(); if (seen.has(k)) dups.push(p); else { seen.add(k); out.push(p); }
+  });
+  return { players: out, dups };
+}
+function parseApart(text, players){
+  const known = new Set(players.map(p=>p.toLowerCase())), unknown = [];
+  const sets = text.split("\n").map(l=>l.split(",").map(s=>s.trim()).filter(Boolean)).filter(a=>a.length>1).map(a=>{
+    const s = new Set(); a.forEach(n=>{ const k=n.toLowerCase(); if(known.has(k)) s.add(k); else unknown.push(n); }); return s;
+  }).filter(s=>s.size>1);
+  return { sets, unknown };
+}
+function makeTeams(players, size, apartSets){
+  const nT = Math.max(2, Math.floor(players.length / size));
+  for (let attempt=0; attempt<5000; attempt++){
+    const sh = shuffle(players), teams = Array.from({length:nT}, ()=>[]);
+    sh.forEach((p,i)=>teams[i%nT].push(p));
+    const ok = teams.every(tm => apartSets.every(s => tm.filter(p=>s.has(p.toLowerCase())).length <= 1));
+    if (ok) return teams;
+  }
+  return null;
+}
+function usedNames(){
+  const s = new Set();
+  (INDEX ? INDEX.tournaments : []).forEach(x=>(x.names||[]).forEach(n=>s.add(n.replace(/^team\s+/i,"").toLowerCase())));
+  return s;
+}
+function pickNames(n, exclude){
+  const used = usedNames(); const ex = new Set([...(exclude||[])].map(x=>x.toLowerCase()));
+  const fresh = shuffle(NAME_POOL.filter(([nm])=>!used.has(nm.toLowerCase()) && !ex.has(nm.toLowerCase())));
+  const old = shuffle(NAME_POOL.filter(([nm])=>used.has(nm.toLowerCase()) && !ex.has(nm.toLowerCase())));
+  return fresh.concat(old).slice(0,n).map(([nm,em])=>({ name:"Team "+nm, emoji:em }));
+}
+
+/* ================= Loading & saving ================= */
+async function loadIndex(){
+  const f = await readFile(INDEX_PATH);
+  if (f){ INDEX = JSON.parse(f.text); if (f.sha) INDEX_SHA = f.sha; LEGACY = false; }
+  else { INDEX = null; LEGACY = true; }
+  return f;
+}
+async function openTournament(id){
+  if (dirty) await push();
+  let f;
+  if (LEGACY){ f = await readFile("data.json"); T = f ? fromLegacy(JSON.parse(f.text), "legacy") : null; VIEW_ID = f ? "legacy" : null; }
+  else {
+    f = await readFile(tPath(id));
+    if (!f){ toast("Couldn't load that tournament", true); return false; }
+    T = normalize(JSON.parse(f.text), id); VIEW_ID = id;
+  }
+  T_SHA = f && f.sha; T_TEXT = f && f.text; selTeam = 0;
+  $("settings").dataset.built = "";
+  if (f) showFreshness(f);
+  render(true);
+  return true;
+}
+function showFreshness(f){
+  const tm = new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  if (f.fresh) setSync("● Live · updated " + tm);
+  else setSync("◐ Delayed copy (up to 5 min old) · updated " + tm, "warn");
+}
+function nextDelay(){
+  if (TOKEN) return 15000;
+  const now = Date.now()/1000;
+  if (rate.remaining <= 6 && now < rate.reset) return 45000;
+  const left = Math.max(1, rate.remaining - 6), win = Math.max(60, rate.reset - now);
+  return Math.min(120000, Math.max(20000, win/left*1000*1.5));
+}
+function schedulePull(){ clearTimeout(pollTimer); pollTimer = setTimeout(pull, nextDelay()); }
+async function pull(forceIndex){
+  clearTimeout(pollTimer);
+  if (dirty || saving || document.hidden){ schedulePull(); return; }
+  try{
+    if (forceIndex === true || pollN++ % 4 === 0){
+      const oldCur = INDEX && INDEX.current;
+      await loadIndex();
+      if (!LEGACY && INDEX.current && (VIEW_ID==="legacy" || !VIEW_ID || (followCurrent && INDEX.current !== oldCur && INDEX.current !== VIEW_ID))){
+        await openTournament(INDEX.current); schedulePull(); return;
+      }
+      if (LEGACY && !VIEW_ID){ await openTournament("legacy"); schedulePull(); return; }
+      safeRender();
+    }
+    if (VIEW_ID){
+      const f = await readFile(LEGACY ? "data.json" : tPath(VIEW_ID));
+      if (f){
+        if (f.sha) T_SHA = f.sha;
+        if (f.text !== T_TEXT && !dirty){ T_TEXT = f.text; T = LEGACY ? fromLegacy(JSON.parse(f.text),"legacy") : normalize(JSON.parse(f.text), VIEW_ID); safeRender(); }
+        showFreshness(f);
+      }
+    } else setSync("● Live");
+  }catch(e){ setSync("Can't reach GitHub right now. Retrying…", "err"); }
+  schedulePull();
+}
+function queueSave(){ if (!isAdmin() || LEGACY) return; dirty = true; setSync("Unsaved changes…", "warn"); clearTimeout(saveTimer); saveTimer = setTimeout(push, 1200); }
+async function push(){
+  if (!isAdmin() || !T || LEGACY || !dirty) return;
+  if (saving){ clearTimeout(saveTimer); saveTimer = setTimeout(push, 800); return; }
+  saving = true; clearTimeout(saveTimer); setSync("Saving…");
+  const text = JSON.stringify(T, null, 2), id = VIEW_ID;
+  try{
+    T_SHA = await writeFile(tPath(id), text, T_SHA, `Update ${T.title} (${T.date})`);
+    T_TEXT = text; dirty = false;
+    await syncSummary();
+    setSync("✓ Saved for everyone");
   }catch(e){
-    setSync("Save failed (" + e.message + "). Will retry…", true); toast("Save failed — retrying", true);
-    saving = false; saveTimer = setTimeout(push, 5000); return;
+    saving = false; setSync("Save failed (" + e.message + "). Retrying…", "err");
+    saveTimer = setTimeout(push, 5000); return;
   }
   saving = false;
 }
+async function syncSummary(){
+  if (!INDEX || !T) return;
+  const s = summary(T), i = INDEX.tournaments.findIndex(x=>x.id===T.id);
+  if (i >= 0 && JSON.stringify(INDEX.tournaments[i]) === JSON.stringify(s)) return;
+  if (i < 0) INDEX.tournaments.push(s); else INDEX.tournaments[i] = s;
+  await saveIndex();
+}
+async function saveIndex(){
+  INDEX.tournaments.sort((a,b)=> (b.date||"").localeCompare(a.date||"") || b.id.localeCompare(a.id));
+  INDEX_SHA = await writeFile(INDEX_PATH, JSON.stringify(INDEX, null, 2), INDEX_SHA, "Update tournament list");
+}
+// First admin sign-in after the upgrade: move the old data.json into the history folder.
+async function migrate(){
+  const f = await readFile("data.json");
+  INDEX = { current: null, tournaments: [] }; INDEX_SHA = null;
+  if (f){
+    let date = todayIST();
+    try{
+      const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?path=data.json&per_page=1`, { headers: { Authorization: "Bearer " + TOKEN }, cache:"no-store" });
+      const j = await r.json(); if (Array.isArray(j) && j[0]) date = istDate(j[0].commit.committer.date);
+    }catch(e){}
+    const t = fromLegacy(JSON.parse(f.text), date);
+    const ex = await readFile(tPath(date));
+    await writeFile(tPath(date), JSON.stringify(t, null, 2), ex && ex.sha, "Move old tournament into history");
+    INDEX.current = date; INDEX.tournaments.push(summary(t));
+  }
+  await saveIndex(); LEGACY = false;
+  if (f) toast("Your last tournament was moved into History");
+}
 
-/* ---------- Login ---------- */
+/* ================= Login ================= */
 async function tryUnlockToken(pw){
-  const cfg = await ghGet("config.json");
+  const cfg = await readFile("config.json");
   if (!cfg) return { needSetup: true };
   const c = JSON.parse(cfg.text);
   const key = await deriveKey(pw, unb64(c.salt));
@@ -298,230 +641,413 @@ $("loginForm").onsubmit = async e => {
       if (res.token){ TOKEN = res.token; ss.set("cc_token", TOKEN); }
     }
     ROLE = user.role; ss.set("cc_role", ROLE);
-    start();
+    await start();
   }catch(err){
     $("lerr").textContent = err.message.startsWith("GitHub") ? "Couldn't reach GitHub (" + err.message + "). Wait a minute and try again." : (err.message === "Wrong username or password" ? err.message : "Sign-in failed: " + err.message);
   }
   $("lbtn").disabled = false; $("lbtn").textContent = "Sign in";
 };
-$("logout").onclick = () => { ["cc_role","cc_token","cc_pw_tmp"].forEach(ss.del); location.reload(); };
-
+$("logout").onclick = () => { ["cc_role","cc_token","cc_pw_tmp"].forEach(ss.del); location.hash = ""; location.reload(); };
+$("refresh").onclick = () => { pull(true); toast("Refreshing…"); };
 $("tokSave").onclick = async () => {
   const tok = $("tok").value.trim(), pw = ss.get("cc_pw_tmp");
   if (!tok) return toast("Paste the token first", true);
   if (!pw) { toast("Please sign out and sign in as admin again", true); return; }
   $("tokSave").disabled = true; $("tokSave").textContent = "Checking…";
+  const prev = TOKEN;
   try{
     const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
     const key = await deriveKey(pw, salt);
     const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, te.encode(tok));
     const cfg = JSON.stringify({ salt: b64(salt), iv: b64(iv), ct: b64(ct), note: "Encrypted admin token. Useless without the admin password." }, null, 2);
-    const existing = await ghGet("config.json", tok);
-    await ghPut("config.json", cfg, existing && existing.sha, tok, "Admin setup");
-    TOKEN = tok; ss.set("cc_token", tok); ss.del("cc_pw_tmp");
-    const d = await ghGet("data.json", tok);
-    if (!d){ dataSha = await ghPut("data.json", JSON.stringify(S,null,2), null, tok, "Create tournament data"); }
-    $("tok").value = ""; toast("Setup complete! You can enter scores now.");
-    start();
+    TOKEN = tok;
+    const existing = await readFile("config.json");
+    await writeFile("config.json", cfg, existing && existing.sha, "Admin setup");
+    ss.set("cc_token", tok); ss.del("cc_pw_tmp");
+    $("tok").value = ""; toast("Setup complete!");
+    await start();
   }catch(e){
+    TOKEN = prev;
     toast(e.status === 401 || e.status === 403 || e.status === 404 ? "GitHub didn't accept that token. Check the permissions in step 4." : "Setup failed: " + e.message, true);
   }
   $("tokSave").disabled = false; $("tokSave").textContent = "Save & finish setup";
 };
 
-let started = false;
-function start(){
+async function start(){
   $("login").classList.remove("show"); $("app").classList.add("show");
   const adm = ROLE === "admin";
   $("roleBadge").className = "badge " + (adm ? "admin" : "viewer");
   $("roleBadge").textContent = adm ? "ADMIN · can edit" : "VIEWER · read only";
   $("setup").classList.toggle("show", adm && !TOKEN);
-  $("teamsTab").style.display = isAdmin() ? "" : "none";
-  $("teams").dataset.built = "";
-  safeRender(true);
-  pull();
-  if (!started){ started = true; setInterval(pull, POLL_MS); document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) pull(); }); }
+  document.querySelectorAll("[data-admin]").forEach(b=>b.style.display = isAdmin() ? "" : "none");
+  setSync("Loading…");
+  try{
+    await loadIndex();
+    if (LEGACY && isAdmin()) await migrate();
+    const hashId = (location.hash.match(/#t=([\w-]+)/)||[])[1];
+    let id = null;
+    if (LEGACY) id = "legacy";
+    else if (hashId && INDEX.tournaments.some(x=>x.id===hashId)){ id = hashId; followCurrent = hashId === INDEX.current; }
+    else id = INDEX.current;
+    if (id) await openTournament(id); else { T = null; VIEW_ID = null; render(true); setSync("● Live"); }
+  }catch(e){ setSync("Can't reach GitHub right now. Retrying…", "err"); render(true); }
+  schedulePull();
 }
 
-/* ---------- Tournament logic ---------- */
-const T = i => S.teams[i];
-const label = i => i==null ? '<span class="tbd">TBD</span>' : `${esc(T(i).emoji)} ${esc(T(i).name)}<span class="mem">${esc(T(i).members)}</span>`;
-function slotTime(slot){
-  const [h,m] = (S.start||"18:00").split(":").map(Number);
-  const t = h*60+m + slot*Number(S.duration||20);
-  const hh = Math.floor(t/60)%24, mm = t%60;
-  const ap = hh>=12?"PM":"AM"; const h12 = ((hh+11)%12)+1;
-  return `${h12}:${String(mm).padStart(2,"0")} ${ap}`;
-}
-function result(id){
-  const s = S.scores[id]; if(!s) return null;
-  const a = s[0], b = s[1];
-  if (a===""||b===""||a==null||b==null||+a===+b) return null;
-  return { a:+a, b:+b, aWins: +a>+b };
-}
-function matchCard(id, court, ta, tb, extra=""){
-  const s = S.scores[id] || ["",""]; const r = (ta!=null&&tb!=null) ? result(id) : null;
+/* ================= Rendering ================= */
+const teamLabel = (t, i) => i==null ? '<span class="tbd">TBD</span>' : `${esc(t.teams[i].emoji)} ${esc(t.teams[i].name)}<span class="mem">${esc(t.teams[i].members)}</span>`;
+function matchCard(t, m, p){
+  const [ta, tb] = matchTeams(t, m, p);
+  const s = t.scores[m.id] || ["",""]; const r = (ta!=null&&tb!=null) ? result(t, m.id) : null;
   const cls = w => r ? (w ? "win":"lose") : "";
-  const dis = (!isAdmin() || ta==null || tb==null) ? "disabled" : "";
+  const dis = (!isAdmin() || LEGACY || ta==null || tb==null) ? "disabled" : "";
   const ph = isAdmin() ? "" : "–";
   return `<div class="match ${r?"done":""}">
-    <div class="court"><span>🏟️ Court ${court}</span><span>${extra}</span></div>
-    <div class="side ${cls(r&&r.aWins)}"><div class="nm">${label(ta)}</div><input class="score" inputmode="numeric" placeholder="${ph}" data-id="${id}" data-i="0" value="${esc(s[0])}" ${dis}></div>
+    <div class="court"><span>🏟️ ${esc(courtName(t, m.court))}</span><span>${stageLabel(m)}</span></div>
+    <div class="side ${cls(r&&r.aWins)}"><div class="nm">${teamLabel(t,ta)}</div><input class="score" inputmode="numeric" placeholder="${ph}" data-id="${m.id}" data-i="0" value="${esc(s[0])}" ${dis}></div>
     <div class="vs">VS</div>
-    <div class="side ${cls(r&&!r.aWins)}"><div class="nm">${label(tb)}</div><input class="score" inputmode="numeric" placeholder="${ph}" data-id="${id}" data-i="1" value="${esc(s[1])}" ${dis}></div>
+    <div class="side ${cls(r&&!r.aWins)}"><div class="nm">${teamLabel(t,tb)}</div><input class="score" inputmode="numeric" placeholder="${ph}" data-id="${m.id}" data-i="1" value="${esc(s[1])}" ${dis}></div>
   </div>`;
 }
-function standings(){
-  const rows = S.teams.map((t,i)=>({i,P:0,W:0,L:0,PF:0,PA:0,Pts:0}));
-  ROUNDS.forEach((r,ri)=>r.games.forEach((g,gi)=>{
-    const res = result(`L${ri}-${gi}`); if(!res) return;
-    const A=rows[g[0]], B=rows[g[1]];
-    A.P++;B.P++; A.PF+=res.a;A.PA+=res.b; B.PF+=res.b;B.PA+=res.a;
-    if(res.aWins){A.W++;B.L++;A.Pts+=+S.winPts}else{B.W++;A.L++;B.Pts+=+S.winPts}
-  }));
-  const h2h=(x,y)=>{
-    for(let ri=0;ri<ROUNDS.length;ri++)for(let gi=0;gi<ROUNDS[ri].games.length;gi++){
-      const g=ROUNDS[ri].games[gi], res=result(`L${ri}-${gi}`); if(!res)continue;
-      if(g[0]===x.i&&g[1]===y.i) return res.aWins?-1:1;
-      if(g[0]===y.i&&g[1]===x.i) return res.aWins?1:-1;
-    } return 0;};
-  rows.sort((x,y)=> y.Pts-x.Pts || (y.PF-y.PA)-(x.PF-x.PA) || h2h(x,y) || y.PF-x.PF || x.i-y.i);
-  return rows;
+function safeRender(){
+  const a = document.activeElement;
+  if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT") && $("app").contains(a)) return;
+  render(false);
 }
-const leagueDone = () => ROUNDS.every((r,ri)=>r.games.every((g,gi)=>result(`L${ri}-${gi}`)));
+function render(full){
+  const t = T;
+  $("title").textContent = t ? (t.title || "Court Clash").toUpperCase() : "COURT CLASH";
+  $("subtitle").textContent = t ? `${t.date ? fmtDate(t.date)+" · " : ""}${t.teams.length} Teams · ${nCourts(t)} Court${nCourts(t)>1?"s":""} · ${fmtTime(tStart(t))} – ${fmtTime(tEnd(t))}` : "Tournaments";
+  const isCur = INDEX && VIEW_ID === INDEX.current;
+  const bn = $("banner");
+  if (t && !LEGACY && INDEX && !isCur){
+    bn.innerHTML = `<span>📜 You're viewing a past tournament: <b>${esc(t.title)}</b> · ${fmtDate(t.date)}</span><button class="btn sm" id="backCur">Back to current</button>`;
+    bn.classList.add("show"); $("backCur").onclick = () => { followCurrent = true; location.hash = ""; openTournament(INDEX.current); };
+  } else if (LEGACY && !isAdmin() && ROLE) {
+    bn.innerHTML = `<span>The admin hasn't opened the new version yet, so History isn't ready. Showing the last tournament.</span>`; bn.classList.add("show");
+  } else bn.classList.remove("show");
 
-function playoffTeams(st){
-  const done = leagueDone();
-  const seed = k => done ? st[k].i : null;
-  const s1 = [seed(0),seed(3)], s2 = [seed(1),seed(2)];
-  const w = (id,pair)=>{ const r=result(id); if(!r||pair[0]==null||pair[1]==null) return null; return r.aWins?pair[0]:pair[1]; };
-  const f = [w("SF1",s1), w("SF2",s2)];
-  const fr = result("F");
-  const champ = (fr && f[0]!=null && f[1]!=null) ? (fr.aWins?f[0]:f[1]) : null;
-  return { done, s1, s2, f, champ };
+  if (!t){
+    const msg = `<div class="empty">No tournament yet.${isAdmin() ? " Open <b>➕ New Tournament</b> to create one." : " Check back soon!"}</div>`;
+    ["schedule","table","playoffs","squads"].forEach(id=>$(id).innerHTML = msg);
+  } else {
+    renderSchedule(t); renderTable(t); renderPlayoffs(t); renderSquads(t);
+  }
+  renderHistory();
+  if (isAdmin()){ renderSettings(full); if (full || !$("newt").dataset.built) renderNew(); }
 }
-function allMatches(st){
-  const out = [];
-  ROUNDS.forEach((r,ri)=>r.games.forEach((g,gi)=>out.push({ id:`L${ri}-${gi}`, stage:`League · Match ${ri*2+gi+1}`, slot:ri, court:gi+1, a:g[0], b:g[1] })));
-  const p = playoffTeams(st), ps = ROUNDS.length;
-  out.push({ id:"SF1", stage:"Semi-final 1", slot:ps, court:1, a:p.s1[0], b:p.s1[1] });
-  out.push({ id:"SF2", stage:"Semi-final 2", slot:ps, court:2, a:p.s2[0], b:p.s2[1] });
-  out.push({ id:"F", stage:"🏆 Final", slot:ps+1, court:1, a:p.f[0], b:p.f[1] });
-  return out;
+function renderSchedule(t){
+  const lm = leagueMatches(t), times = [...new Set(lm.map(m=>matchStart(t,m)))].sort((a,b)=>a-b), p = playoffTeams(t);
+  let h = `<h2>League Stage</h2>`;
+  if (t.courtList) h += `<p class="note" style="margin-top:-4px">🏟️ ${esc(courtHoursText(t.courtList))} · every match is ${matchLen(t)} minutes</p>`;
+  if (t.format === "groups") h += `<p class="note" style="margin-top:-4px">Two groups. ${["A","B"].map(g=>`<b>Group ${g}</b>: ${t.teams.filter(x=>x.group===g).map(x=>esc(x.emoji+" "+x.name)).join(", ")}`).join(" · ")}</p>`;
+  times.forEach(tm=>{
+    const ms = lm.filter(m=>matchStart(t,m)===tm).sort((a,b)=>a.court-b.court);
+    const busy = new Set(lm.filter(m=>matchStart(t,m) < tm + matchLen(t) && matchStart(t,m) + matchLen(t) > tm).flatMap(m=>[m.a,m.b]));
+    const rest = t.teams.map((x,i)=>i).filter(i=>!busy.has(i));
+    h += `<div class="round"><div class="round-head"><div class="round-title">⏰ ${fmtTime(tm)}</div>
+      ${rest.length ? `<span class="chip">😴 Resting: ${rest.map(i=>esc(t.teams[i].emoji+" "+t.teams[i].name)).join(", ")}</span>` : ""}</div>
+      <div class="matches">${ms.map(m=>matchCard(t,m,p)).join("")}</div></div>`;
+  });
+  h += `<p class="note">${isAdmin() && !LEGACY ? "Type a score in both boxes. It saves for everyone a moment later. " : "Scores refresh on their own. Tap <b>Refresh</b> at the top for the very latest. "}A win is worth ${esc(t.winPts)} points. Ties on the table are broken by point difference, then head-to-head, then points scored. Semi-finals and the Final are on the 🔥 Playoffs tab.</p>`;
+  $("schedule").innerHTML = h;
 }
-let selTeam = 0;
-function renderSquads(st){
-  const pos = {}; st.forEach((r,k)=>pos[r.i]={k:k+1,r});
-  const cards = S.teams.map((t,i)=>`<button class="squad ${i===selTeam?"sel":""}" data-team="${i}">
-      <div class="em">${esc(t.emoji)}</div><div class="tn">${esc(t.name)}</div>
-      <div class="pl">${String(t.members).split(",").map(m=>"🏸 "+esc(m.trim())).join("<br>")}</div>
-      <div class="rec">#${pos[i].k} · ${pos[i].r.W}W ${pos[i].r.L}L · ${pos[i].r.Pts} pts</div></button>`).join("");
-  const t = T(selTeam);
-  const mine = allMatches(st).filter(m => m.a===selTeam || m.b===selTeam);
-  const playoffPending = allMatches(st).filter(m=>m.id.startsWith("SF")).every(m=>m.a==null);
-  const rows = mine.map(m=>{
-    const opp = m.a===selTeam ? m.b : m.a;
-    const r = result(m.id), s = S.scores[m.id]||["",""];
-    const my = m.a===selTeam ? s[0] : s[1], their = m.a===selTeam ? s[1] : s[0];
+function tableHTML(t, rows, q){
+  return `<table><thead><tr><th>#</th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>L</th><th>For</th><th>Agst</th><th>Diff</th><th>Pts</th></tr></thead><tbody>
+  ${rows.map((r,k)=>`<tr class="${k<q?"q":""}"><td>${k+1}</td><td class="team">${esc(t.teams[r.i].emoji)} ${esc(t.teams[r.i].name)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.L}</td><td>${r.PF}</td><td>${r.PA}</td><td>${r.PF-r.PA>0?"+":""}${r.PF-r.PA}</td><td class="pts">${r.Pts}</td></tr>`).join("")}
+  </tbody></table>`;
+}
+function renderTable(t){
+  const hasSemis = t.matches.some(m=>m.id==="SF1");
+  let h = `<h2>Points Table</h2>`;
+  if (t.format === "groups"){
+    ["A","B"].forEach(g=>{ h += `<h3>Group ${g}</h3>` + tableHTML(t, standings(t,g), 2); });
+    h += `<p class="note">The top 2 of each group (gold marker) go to the semi-finals: A1 vs B2 and B1 vs A2.</p>`;
+  } else {
+    h += tableHTML(t, standings(t), hasSemis ? 4 : 2);
+    h += `<p class="note">The top ${hasSemis?4:2} teams (gold marker) go to the ${hasSemis?"semi-finals":"Final"}.</p>`;
+  }
+  $("table").innerHTML = h;
+}
+function renderPlayoffs(t){
+  const p = playoffTeams(t), sf = t.matches.filter(m=>m.stage==="SF1"||m.stage==="SF2"), fm = t.matches.find(m=>m.id==="F");
+  const n = leagueMatches(t).length;
+  let h = `<h2>Playoffs</h2>${p.done ? "" : `<p class="note">These fill in by themselves once all ${n} league matches have scores.</p>`}`;
+  if (sf.length){
+    const sfTimes = [...new Set(sf.map(m=>matchStart(t,m)))].sort((a,b)=>a-b);
+    h += `<div class="round"><div class="round-head"><div class="round-title">SEMI-FINALS · ${sfTimes.map(fmtTime).join(" & ")}</div>
+      <span class="chip">${t.format==="groups" ? "A1 vs B2 · B1 vs A2" : "1st vs 4th · 2nd vs 3rd"}</span></div>
+      <div class="matches">${sf.map(m=>matchCard(t,m,p)).join("")}</div></div>`;
+  }
+  h += `<div class="round"><div class="round-head"><div class="round-title">🏆 FINAL · ${fmtTime(matchStart(t,fm))}</div></div>
+    <div class="matches">${matchCard(t,fm,p)}</div></div>`;
+  if (p.champ!=null){ const c = t.teams[p.champ]; h += `<div class="champ"><div>👑 CHAMPIONS 👑</div><div class="big">${esc(c.emoji)} ${esc(c.name)}</div><div class="sub">${esc(c.members)}</div></div>`; }
+  $("playoffs").innerHTML = h;
+}
+function renderSquads(t){
+  if (selTeam >= t.teams.length) selTeam = 0;
+  const p = playoffTeams(t), pos = {};
+  groupsOf(t).forEach(g=>standings(t,g).forEach((r,k)=>pos[r.i]={k:k+1,r,g}));
+  const cards = t.teams.map((x,i)=>`<button class="squad ${i===selTeam?"sel":""}" data-team="${i}">
+      <div class="em">${esc(x.emoji)}</div><div class="tn">${esc(x.name)}${x.group?`<span class="gtag">GROUP ${x.group}</span>`:""}</div>
+      <div class="pl">${String(x.members).split(",").map(m=>"🏸 "+esc(m.trim())).join("<br>")}</div>
+      <div class="rec">#${pos[i].k}${pos[i].g?" in "+pos[i].g:""} · ${pos[i].r.W}W ${pos[i].r.L}L · ${pos[i].r.Pts} pts</div></button>`).join("");
+  const me = t.teams[selTeam];
+  const mine = t.matches.map(m=>({m, tm: matchTeams(t,m,p)})).filter(o=>o.tm[0]===selTeam || o.tm[1]===selTeam).sort((x,y)=>matchStart(t,x.m)-matchStart(t,y.m));
+  const rows = mine.map(({m,tm})=>{
+    const isA = tm[0]===selTeam, opp = isA ? tm[1] : tm[0];
+    const r = result(t, m.id), s = t.scores[m.id]||["",""];
+    const my = isA ? s[0] : s[1], their = isA ? s[1] : s[0];
     let res = `<span class="res U">Upcoming</span>`;
-    if (r && opp!=null){ const won = (m.a===selTeam) === r.aWins; res = `<span class="res ${won?"W":"L"}">${won?"WON":"LOST"} ${esc(my)}–${esc(their)}</span>`; }
-    return `<div class="fx"><div class="when"><b>${slotTime(m.slot)}</b><br>Court ${m.court}</div>
-      <div class="opp">vs ${opp==null?'<span class="tbd">TBD</span>':esc(T(opp).emoji)+" "+esc(T(opp).name)}<small>${m.stage}${opp!=null?" · "+esc(T(opp).members):""}</small></div>${res}</div>`;
+    if (r && opp!=null){ const won = isA === r.aWins; res = `<span class="res ${won?"W":"L"}">${won?"WON":"LOST"} ${esc(my)}–${esc(their)}</span>`; }
+    return `<div class="fx"><div class="when"><b>${fmtTime(matchStart(t,m))}</b><br>${esc(courtName(t,m.court))}</div>
+      <div class="opp">vs ${opp==null?'<span class="tbd">TBD</span>':esc(t.teams[opp].emoji)+" "+esc(t.teams[opp].name)}<small>${stageLabel(m)}${opp!=null?" · "+esc(t.teams[opp].members):""}</small></div>${res}</div>`;
   }).join("");
   $("squads").innerHTML = `<h2>Teams</h2><p class="note" style="margin-top:-4px">Tap a team to see all of its matches.</p>
     <div class="squads">${cards}</div>
-    <h2>${esc(t.emoji)} ${esc(t.name)} · Matches</h2>
+    <h2>${esc(me.emoji)} ${esc(me.name)} · Matches</h2>
     <div class="fixtures">${rows}</div>
-    ${playoffPending?`<p class="note">Semi-final spots are decided after the league. They'll show here if this team qualifies.</p>`:""}`;
+    ${!p.done ? `<p class="note">Playoff spots are decided after the league. They'll show here if this team qualifies.</p>` : ""}`;
 }
-document.addEventListener("click",e=>{ const c=e.target.closest(".squad"); if(!c) return; selTeam=+c.dataset.team; renderSquads(standings()); });
-
-function safeRender(force){
-  const a = document.activeElement;
-  if (!force && a && a.tagName === "INPUT" && $("app").contains(a)) return;
-  render();
+function renderHistory(){
+  const el = $("history");
+  if (LEGACY){ el.innerHTML = `<h2>History</h2><div class="empty">History starts once the admin signs in to the new version.</div>`; return; }
+  const list = INDEX ? INDEX.tournaments : [];
+  if (!list.length){ el.innerHTML = `<h2>History</h2><div class="empty">No tournaments yet.</div>`; return; }
+  el.innerHTML = `<h2>History</h2><p class="note" style="margin-top:-4px">Tap a tournament to see all of its matches, table and teams.</p><div class="hist">${list.map(x=>{
+    const cur = INDEX.current === x.id, stc = x.status==="Completed"?"done":x.status==="In progress"?"live":"new";
+    return `<div class="hcard ${VIEW_ID===x.id?"sel":""}" data-tid="${esc(x.id)}" role="button" tabindex="0">
+      <div class="hrow"><div><div class="htitle">${esc(x.title)}</div><div class="hdate">${fmtDate(x.date)} · ${x.teams.length} teams · ${esc(x.played||"")} matches played</div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${cur?'<span class="st cur">Current</span>':""}<span class="st ${stc}">${esc(x.status)}</span></div></div>
+      ${x.champion ? `<div class="hchamp">👑 Champions: ${esc(x.champion)}</div>` : ""}
+      <div class="hteams">${x.teams.map(n=>`<span>${esc(n)}</span>`).join("")}</div>
+      ${isAdmin() && !cur ? `<div class="actions" style="margin-top:10px"><button class="btn sm" data-setcur="${esc(x.id)}">Make this the current tournament</button></div>` : ""}
+    </div>`; }).join("")}</div>
+    <p class="note">Each tournament is saved as its own file in the <code>data/</code> folder of the repository (for example <code>data/2026-12-18.json</code>), and <code>data/index.json</code> lists them all.</p>`;
 }
-function render(){
-  $("title").textContent = S.title || "COURT CLASH";
-  let h = `<h2>League Stage</h2>`;
-  ROUNDS.forEach((r,ri)=>{
-    h += `<div class="round"><div class="round-head"><div class="round-title">SLOT ${ri+1} · ${slotTime(ri)}</div>
-      <span class="chip">😴 Resting: ${r.rest.map(t=>esc(T(t).emoji)+" "+esc(T(t).name)).join(", ")}</span></div>
-      <div class="matches">${r.games.map((g,gi)=>matchCard(`L${ri}-${gi}`, gi+1, g[0], g[1], `Match ${ri*2+gi+1}`)).join("")}</div></div>`;
-  });
-  h += `<p class="note">${isAdmin() ? "Type a score in both boxes. It saves for everyone a moment later. " : "Scores refresh by themselves every 20 seconds. "}A win is worth ${esc(S.winPts)} points. Ties on the table are broken by point difference, then head-to-head, then points scored.</p>`;
-  $("schedule").innerHTML = h;
-
-  const st = standings();
-  $("table").innerHTML = `<h2>Points Table</h2>
-  <table><thead><tr><th>#</th><th style="text-align:left">Team</th><th>P</th><th>W</th><th>L</th><th>For</th><th>Agst</th><th>Diff</th><th>Pts</th></tr></thead><tbody>
-  ${st.map((r,k)=>`<tr class="${k<4?"q":""}"><td>${k+1}</td><td class="team">${esc(T(r.i).emoji)} ${esc(T(r.i).name)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.L}</td><td>${r.PF}</td><td>${r.PA}</td><td>${r.PF-r.PA>0?"+":""}${r.PF-r.PA}</td><td class="pts">${r.Pts}</td></tr>`).join("")}
-  </tbody></table><p class="note">The top 4 teams (gold marker) go to the semi-finals.</p>`;
-
-  const { done, s1, s2, f, champ } = playoffTeams(st);
-  renderSquads(st);
-  const pslot = ROUNDS.length;
-  $("playoffs").innerHTML = `<h2>Playoffs</h2>
-   ${done?"":`<p class="note">The semi-finals fill in by themselves once all ${LEAGUE_COUNT} league matches have scores.</p>`}
-   <div class="round"><div class="round-head"><div class="round-title">SEMI-FINALS · ${slotTime(pslot)}</div></div>
-   <div class="matches">${matchCard("SF1",1,s1[0],s1[1],"1st vs 4th")}${matchCard("SF2",2,s2[0],s2[1],"2nd vs 3rd")}</div></div>
-   <div class="round"><div class="round-head"><div class="round-title">🏆 FINAL · ${slotTime(pslot+1)}</div></div>
-   <div class="matches">${matchCard("F",1,f[0],f[1],"Winner SF1 vs Winner SF2")}</div></div>
-   ${champ!=null?`<div class="champ"><div>👑 CHAMPIONS 👑</div><div class="big">${esc(T(champ).emoji)} ${esc(T(champ).name)}</div><div class="sub">${esc(T(champ).members)}</div></div>`:""}`;
-
-  if (isAdmin()) buildSettings(); else $("teams").innerHTML = "";
+function courtRows(list, attr, canTime){
+  return `<div class="courts">${list.map((c,i)=>`<div class="crow">
+    <input class="field" ${attr}="${i}" data-k="name" value="${esc(c.name)}" placeholder="Court name">
+    <input class="field" type="time" ${attr}="${i}" data-k="start" value="${esc(c.start)}" ${canTime?"":"disabled"}>
+    <span class="to">to</span>
+    <input class="field" type="time" ${attr}="${i}" data-k="end" value="${esc(c.end)}" ${canTime?"":"disabled"}>
+    <span class="hrs">${hoursText(c)}</span>
+    ${canTime && list.length>1 ? `<button class="btn sm red" data-rmcourt="${attr}:${i}" title="Remove court">✕</button>` : "<span></span>"}
+  </div>`).join("")}</div>
+  ${canTime ? `<div class="actions" style="margin-top:8px"><button class="btn sm" data-addcourt="${attr}">➕ Add court</button></div>` : ""}`;
 }
-
-function buildSettings(){
-  const el = $("teams");
-  if (el.dataset.built === "1" && el.contains(document.activeElement)) return;
+function hoursText(c){ const m = toMin(c.end) - toMin(c.start); return m > 0 ? `${Math.floor(m/60)}h${m%60 ? " "+(m%60)+"m" : ""}` : `<span class="bad">check times</span>`; }
+const totalHoursText = list => { const m = list.reduce((s,c)=>s+Math.max(0,toMin(c.end)-toMin(c.start)),0); return `${Math.floor(m/60)}h${m%60?" "+(m%60)+"m":""}`; };
+function renderSettings(full){
+  const el = $("settings");
+  if (!full && el.dataset.built === "1") return;
+  if (el.contains(document.activeElement) && el.dataset.built === "1") return;
   el.dataset.built = "1";
-  el.innerHTML = `<h2>Teams</h2><div class="teams">${S.teams.map((t,i)=>`
-    <div class="tcard"><label>Emoji</label><input class="field" data-t="${i}" data-k="emoji" value="${esc(t.emoji)}">
-    <label>Team name</label><input class="field" data-t="${i}" data-k="name" value="${esc(t.name)}">
-    <label>Players</label><input class="field" data-t="${i}" data-k="members" value="${esc(t.members)}"></div>`).join("")}</div>
-   <h2>Settings</h2>
-   <div class="settings">
-     <div><label>Tournament title</label><input class="field" data-s="title" value="${esc(S.title)}"></div>
-     <div><label>Start time</label><input class="field" type="time" data-s="start" value="${esc(S.start)}"></div>
-     <div><label>Minutes per slot</label><input class="field" type="number" min="1" data-s="duration" value="${esc(S.duration)}"></div>
-     <div><label>Points for a win</label><input class="field" type="number" min="1" data-s="winPts" value="${esc(S.winPts)}"></div>
+  if (!T || LEGACY){ el.innerHTML = `<h2>Settings</h2><div class="empty">Open a tournament first.</div>`; return; }
+  const t = T, noScores = !Object.values(t.scores).some(v=>v && (v[0]!==""||v[1]!==""));
+  const courtsHTML = t.courtList ? `<h2>Courts</h2>
+    ${courtRows(t.courtList, "data-sc", noScores)}
+    <div class="form" style="margin-top:10px"><div><label>Match length (minutes)</label><input class="field" data-s="matchLenSetting" placeholder="Auto" value="${esc(t.matchLenSetting||"")}" ${noScores?"":"disabled"}></div></div>
+    <p class="note">Now: every match is ${matchLen(t)} minutes, ${fmtTime(tStart(t))} to ${fmtTime(tEnd(t))}. ${noScores
+      ? `After changing court hours or match length, press <b>Rebuild schedule</b>. Leave match length empty to fit the longest matches automatically.`
+      : `Court hours and match length are locked once scores are entered (court names can still change). To change them, clear all scores first.`}</p>
+    ${noScores ? `<div class="actions"><button class="btn gold" id="rebuild">🔁 Rebuild schedule</button></div>` : ""}`
+    : `<div class="form" style="margin-top:10px">
+     <div><label>Start time</label><input class="field" type="time" data-s="start" value="${esc(t.start)}"></div>
+     <div><label>End time</label><input class="field" type="time" data-s="end" value="${esc(t.end)}"></div></div>
+     <p class="note">${totalSlots(t)} slots of ${slotMinutes(t)} minutes.</p>`;
+  el.innerHTML = `<h2>Tournament</h2>
+   <div class="form">
+     <div class="wide"><label>Title</label><input class="field" data-s="title" value="${esc(t.title)}"></div>
+     <div><label>Date</label><input class="field" type="date" data-s="date" value="${esc(t.date)}"></div>
+     <div><label>Points for a win</label><input class="field" type="number" min="1" data-s="winPts" value="${esc(t.winPts)}"></div>
    </div>
+   ${courtsHTML}
+   <h2>Teams</h2><div class="grid2">${t.teams.map((x,i)=>`
+    <div class="tcard"><label>Emoji</label><input class="field" data-t="${i}" data-k="emoji" value="${esc(x.emoji)}">
+    <label>Team name</label><input class="field" data-t="${i}" data-k="name" value="${esc(x.name)}">
+    <label>Players</label><input class="field" data-t="${i}" data-k="members" value="${esc(x.members)}"></div>`).join("")}</div>
    <div class="actions">
+     ${INDEX && INDEX.current !== VIEW_ID ? `<button class="btn gold" id="mkCur">Make this the current tournament</button>` : ""}
      <button class="btn" id="export">⬇️ Download backup</button>
      <button class="btn red" id="clear">🧹 Clear all scores</button>
-     <button class="btn red" id="reset">↺ Reset everything</button>
    </div>
-   <p class="note">Every change here is saved to GitHub and shows up for all viewers within about 20 seconds.</p>`;
-  $("export").onclick=()=>{
-    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
-    a.download="court-clash-backup.json"; a.click();
+   <p class="note">Every change here is saved to GitHub and shows up for all viewers.</p>`;
+  $("export").onclick = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(T,null,2)],{type:"application/json"}));
+    a.download = `court-clash-${T.id}.json`; a.click();
   };
-  $("clear").onclick=()=>{ if(confirm("Clear all scores for everyone?")){ S.scores={}; render(); queueSave(); toast("Scores cleared"); } };
-  $("reset").onclick=()=>{ if(confirm("Reset teams, settings and scores for everyone?")){ S=clone(DEFAULT); el.dataset.built=""; render(); queueSave(); toast("Reset done"); } };
+  $("clear").onclick = () => { if (confirm("Clear all scores in this tournament for everyone?")){ T.scores = {}; el.dataset.built = ""; render(true); queueSave(); toast("Scores cleared"); } };
+  if ($("mkCur")) $("mkCur").onclick = () => setCurrent(VIEW_ID);
+  if ($("rebuild")) $("rebuild").onclick = () => {
+    const plan = planMatches(T.teams, T.format, T.courtList, Number(T.matchLenSetting) || 0);
+    if (!plan.matches) return toast("Check the court times", true);
+    if (!plan.fits && !confirm(`It doesn't fit in those hours. With ${plan.len}-minute matches it would finish at ${fmtTime(Math.max(...plan.matches.map(m=>m.start))+plan.len)}. Use it anyway?`)) return;
+    T.courtList = plan.courts; T.matchMin = plan.len; T.matches = plan.matches; T.scores = {};
+    T.start = hhmm(tStart(T)); T.end = hhmm(tEnd(T)); T.courts = T.courtList.length;
+    el.dataset.built = ""; render(true); queueSave(); toast(`Schedule rebuilt: ${plan.len}-minute matches`);
+  };
+}
+async function setCurrent(id){
+  if (!isAdmin()) return;
+  try{ INDEX.current = id; await saveIndex(); followCurrent = true; location.hash = ""; toast("Current tournament updated"); if (VIEW_ID !== id) await openTournament(id); else render(true); }
+  catch(e){ toast("Couldn't save: " + e.message, true); }
 }
 
-/* ---------- Edit events (admin only) ---------- */
-document.addEventListener("input",e=>{
-  if (!isAdmin()) return;
-  const t=e.target;
-  if (t.classList.contains("score")){
-    const id=t.dataset.id; S.scores[id]=S.scores[id]||["",""];
-    t.value = t.value.replace(/\D/g,""); S.scores[id][+t.dataset.i]=t.value;
+/* ---------- New tournament (admin) ---------- */
+function newDraft(){
+  return { title: "Court Clash", date: todayIST(), size: 2, format: "auto", matchLen: "",
+    courts: [ { name:"Court 1", start:"19:00", end:"21:00" }, { name:"Court 2", start:"19:00", end:"21:00" }, { name:"Court 3", start:"19:00", end:"20:00" } ],
+    playersText: DEFAULT_PLAYERS, apartText: DEFAULT_APART, teams: null };
+}
+function draftPlan(){
+  const { players } = parsePlayers(draft.playersText);
+  const nT = draft.teams ? draft.teams.length : Math.max(2, Math.floor(players.length / draft.size));
+  const fmt = resolveFormat(draft.format, nT);
+  const fake = Array.from({length:nT},(x,i)=>({ group: fmt==="groups" ? (i < Math.ceil(nT/2) ? "A" : "B") : undefined }));
+  return { nT, fmt, players, plan: planMatches(fake, fmt, draft.courts, Number(draft.matchLen) || 0) };
+}
+function draftInfo(){
+  const { players, dups } = parsePlayers(draft.playersText);
+  const { unknown } = parseApart(draft.apartText, players);
+  const { nT, fmt, plan } = draftPlan(), extra = players.length % draft.size;
+  let h = `<b>${players.length} players → ${nT} teams</b>${extra ? ` <span class="warn">(${extra} extra player${extra>1?"s":""} will join some teams)</span>` : ""}<br>
+    Format: <b>${fmt==="groups" ? `Two groups (${Math.ceil(nT/2)} + ${Math.floor(nT/2)} teams)` : "One league, everyone plays everyone"}</b>, then ${nT>=4?"semi-finals and a Final":"a Final"}<br>`;
+  if (!plan.matches) return h + `<span class="bad">Add at least one court with an end time after its start time.</span>`;
+  const ms = plan.matches, lg = ms.filter(m=>m.stage==="league").length, endAt = Math.max(...ms.map(m=>m.start)) + plan.len;
+  const perCourt = plan.courts.map((c,i)=>`${esc(c.name)}: ${ms.filter(m=>m.court===i+1).length}`).join(" · ");
+  h += `${plan.courts.length} court${plan.courts.length>1?"s":""} · <b>${totalHoursText(plan.courts)}</b> of court time · ${lg} league + ${ms.length-lg} playoff matches<br>
+    <b>Every match is ${plan.len} minutes</b> · starts ${fmtTime(Math.min(...ms.map(m=>m.start)))}, Final ends ${fmtTime(endAt)}<br>
+    Matches per court: ${perCourt}`;
+  if (!plan.fits) h += `<br><span class="bad">⚠️ Doesn't fit in the court hours: it would run until ${fmtTime(endAt)}. Add court time, shorten the match length, or choose fewer teams.</span>`;
+  else if (plan.len < 8) h += `<br><span class="warn">⚠️ Matches are short. Try "Two groups", another court, or later end times.</span>`;
+  if (dups.length) h += `<br><span class="warn">Listed twice (ignored): ${dups.map(esc).join(", ")}</span>`;
+  if (unknown.length) h += `<br><span class="warn">Not in the player list, so ignored in "Keep apart": ${unknown.map(esc).join(", ")}</span>`;
+  return h;
+}
+function renderNew(){
+  const el = $("newt"); el.dataset.built = "1";
+  if (!draft) draft = newDraft();
+  if (LEGACY){ el.innerHTML = `<h2>New Tournament</h2><div class="empty">Setting up history… try again in a moment.</div>`; return; }
+  el.innerHTML = `<h2>New Tournament</h2>
+  <div class="form">
+    <div class="wide"><label>Title</label><input class="field" data-d="title" value="${esc(draft.title)}"></div>
+    <div><label>Date</label><input class="field" type="date" data-d="date" value="${esc(draft.date)}"></div>
+    <div><label>Players per team</label><select class="field" data-d="size">${[1,2,3,4].map(n=>`<option ${+draft.size===n?"selected":""}>${n}</option>`).join("")}</select></div>
+    <div><label>Format</label><select class="field" data-d="format">
+      <option value="auto" ${draft.format==="auto"?"selected":""}>Auto (best fit)</option>
+      <option value="league" ${draft.format==="league"?"selected":""}>One league</option>
+      <option value="groups" ${draft.format==="groups"?"selected":""}>Two groups</option></select></div>
+    <div><label>Match length (minutes)</label><input class="field" data-d="matchLen" inputmode="numeric" placeholder="Auto: fit the hours" value="${esc(draft.matchLen)}"></div>
+  </div>
+  <h3>🏟️ Courts and their hours</h3>
+  <div class="tcard">${courtRows(draft.courts, "data-dc", true)}</div>
+  <div class="cols" style="margin-top:12px">
+    <div class="tcard"><label>Players (one per line, numbers are fine)</label><textarea class="field" data-d="playersText" style="min-height:260px">${esc(draft.playersText)}</textarea></div>
+    <div class="tcard"><label>Keep apart (one line per group, comma separated)</label><textarea class="field" data-d="apartText" placeholder="Akash, Dheeraj, Rk">${esc(draft.apartText)}</textarea>
+      <p class="note">Players on the same line will never be put in the same team.</p></div>
+  </div>
+  <div class="info" id="dInfo">${draftInfo()}</div>
+  <div class="actions"><button class="btn gold" id="dShuffle">🔀 ${draft.teams ? "Shuffle again" : "Shuffle into teams"}</button>
+    ${draft.teams ? `<button class="btn" id="dNames">🎲 New team names</button>` : ""}</div>
+  ${draft.teams ? `<h3>Teams (edit anything before creating)</h3>
+    <div class="preview">${draft.teams.map((x,i)=>`<div class="pcard">
+      <div class="r"><input class="emo" data-dt="${i}" data-k="emoji" value="${esc(x.emoji)}"><input data-dt="${i}" data-k="name" value="${esc(x.name)}"><button class="btn sm" data-reroll="${i}" title="New name">🎲</button></div>
+      <input style="margin-top:8px" data-dt="${i}" data-k="members" value="${esc(x.members)}"></div>`).join("")}</div>
+    <div class="actions"><button class="btn green" id="dCreate">✅ Create tournament</button></div>
+    <p class="note">Creating it saves a new file in the <code>data/</code> folder and makes it the current tournament. Older ones stay in History.</p>` : ""}`;
+  $("dShuffle").onclick = () => {
+    const { players } = parsePlayers(draft.playersText);
+    if (players.length < 2*draft.size) return toast("Add more players first", true);
+    const { sets } = parseApart(draft.apartText, players);
+    const teams = makeTeams(players, +draft.size, sets);
+    if (!teams) return toast("Couldn't keep those players apart. Check the Keep apart list.", true);
+    const names = pickNames(teams.length);
+    draft.teams = teams.map((m,i)=>({ name: names[i].name, emoji: names[i].emoji, members: m.join(", ") }));
+    renderNew();
+  };
+  if ($("dNames")) $("dNames").onclick = () => { const names = pickNames(draft.teams.length); draft.teams.forEach((x,i)=>{ x.name=names[i].name; x.emoji=names[i].emoji; }); renderNew(); };
+  if ($("dCreate")) $("dCreate").onclick = createTournament;
+}
+function refreshCourtHours(container){ container.querySelectorAll(".crow").forEach((row,i)=>{ const list = container===$("newt") ? draft.courts : T.courtList; if (list[i]) row.querySelector(".hrs").innerHTML = hoursText(list[i]); }); }
+async function createTournament(){
+  const teams = draft.teams.map(x=>({ name:x.name.trim()||"Team", emoji:x.emoji.trim()||"🏸", members:x.members.trim() }));
+  if (teams.length < 2) return toast("Need at least 2 teams", true);
+  const fmt = resolveFormat(draft.format, teams.length);
+  if (fmt === "groups") teams.forEach((x,i)=>x.group = i < Math.ceil(teams.length/2) ? "A" : "B");
+  const plan = planMatches(teams, fmt, draft.courts.map(c=>({ name: c.name.trim() || "Court", start: c.start, end: c.end })), Number(draft.matchLen) || 0);
+  if (!plan.matches) return toast("Add at least one court with an end time after its start time", true);
+  const endAt = Math.max(...plan.matches.map(m=>m.start)) + plan.len;
+  let id = draft.date || todayIST(), k = 1;
+  while (INDEX.tournaments.some(x=>x.id===id)) id = `${draft.date}-${++k}`;
+  if (!confirm(`Create "${draft.title}" for ${fmtDate(draft.date)} with ${teams.length} teams and ${plan.len}-minute matches?${plan.fits ? "" : `
+⚠️ It runs past the court hours, until ${fmtTime(endAt)}.`}
+It becomes the current tournament for everyone.`)) return;
+  const t = { schema:3, id, title: draft.title.trim() || "Court Clash", date: draft.date,
+    courtList: plan.courts, matchMin: plan.len, matchLenSetting: draft.matchLen || "",
+    start: hhmm(Math.min(...plan.matches.map(m=>m.start))), end: hhmm(endAt), courts: plan.courts.length,
+    winPts: 2, format: fmt, teams, matches: plan.matches, scores: {} };
+  $("dCreate").disabled = true; $("dCreate").textContent = "Creating…";
+  try{
+    if (dirty) await push();
+    const text = JSON.stringify(t, null, 2);
+    T_SHA = await writeFile(tPath(id), text, null, `New tournament: ${t.title} (${t.date})`);
+    T = t; T_TEXT = text; VIEW_ID = id; followCurrent = true; location.hash = "";
+    INDEX.current = id; INDEX.tournaments.push(summary(t)); await saveIndex();
+    draft = null; selTeam = 0; $("settings").dataset.built = "";
+    showTab("schedule"); render(true); toast("Tournament created! 🎉");
+  }catch(e){
+    toast("Couldn't create it: " + e.message, true);
+    if ($("dCreate")){ $("dCreate").disabled = false; $("dCreate").textContent = "✅ Create tournament"; }
+  }
+}
+
+/* ================= Events ================= */
+document.addEventListener("input", e=>{
+  const x = e.target;
+  if (x.dataset.d != null){ draft[x.dataset.d] = x.value; const i=$("dInfo"); if(i) i.innerHTML = draftInfo(); return; }
+  if (x.dataset.dt != null){ draft.teams[x.dataset.dt][x.dataset.k] = x.value; return; }
+  if (x.dataset.dc != null){ draft.courts[x.dataset.dc][x.dataset.k] = x.value; refreshCourtHours($("newt")); const i=$("dInfo"); if(i) i.innerHTML = draftInfo(); return; }
+  if (x.dataset.sc != null && isAdmin() && T && T.courtList){ T.courtList[x.dataset.sc][x.dataset.k] = x.value; refreshCourtHours($("settings")); if (x.dataset.k === "name"){ queueSave(); } return; }
+  if (!isAdmin() || !T || LEGACY) return;
+  if (x.classList.contains("score")){
+    const id = x.dataset.id; T.scores[id] = T.scores[id] || ["",""];
+    x.value = x.value.replace(/\D/g,""); T.scores[id][+x.dataset.i] = x.value;
     queueSave();
-  } else if (t.dataset.t!=null){ S.teams[t.dataset.t][t.dataset.k]=t.value; queueSave(); }
-  else if (t.dataset.s){ S[t.dataset.s]=t.value; queueSave(); }
+  } else if (x.dataset.t != null){ T.teams[x.dataset.t][x.dataset.k] = x.value; queueSave(); }
+  else if (x.dataset.s){ T[x.dataset.s] = x.dataset.s==="winPts" ? Number(x.value||2) : x.value; if (x.dataset.s !== "matchLenSetting") queueSave(); }
 });
-document.addEventListener("change",e=>{ if(isAdmin() && e.target.tagName==="INPUT" && !$("teams").contains(e.target)) render(); });
-document.addEventListener("focusout",e=>{ if(isAdmin() && $("teams").contains(e.target)) setTimeout(()=>{ if(!$("teams").contains(document.activeElement)) render(); },0); });
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+document.addEventListener("change", e=>{
+  const x = e.target;
+  if (x.dataset.d === "size" || x.dataset.d === "courts" || x.dataset.d === "format"){ draft[x.dataset.d] = x.value; if (x.dataset.d==="size") draft.teams = null; renderNew(); return; }
+  if (isAdmin() && x.classList.contains("score")) render(false);
+});
+document.addEventListener("focusout", e=>{ if (isAdmin() && $("settings").contains(e.target)) setTimeout(()=>{ if (!$("settings").contains(document.activeElement)){ $("settings").dataset.built=""; render(false); } },0); });
+document.addEventListener("click", e=>{
+  const sc = e.target.closest("[data-setcur]"); if (sc){ e.stopPropagation(); setCurrent(sc.dataset.setcur); return; }
+  const ac = e.target.closest("[data-addcourt]");
+  if (ac){ const list = ac.dataset.addcourt === "data-dc" ? draft.courts : T.courtList, last = list[list.length-1] || { start:"19:00", end:"21:00" };
+    list.push({ name: `Court ${list.length+1}`, start: last.start, end: last.end });
+    if (ac.dataset.addcourt === "data-dc") renderNew(); else { $("settings").dataset.built = ""; renderSettings(true); } return; }
+  const rc = e.target.closest("[data-rmcourt]");
+  if (rc){ const [kind, i] = rc.dataset.rmcourt.split(":"); const list = kind === "data-dc" ? draft.courts : T.courtList; list.splice(+i, 1);
+    if (kind === "data-dc") renderNew(); else { $("settings").dataset.built = ""; renderSettings(true); } return; }
+  const rr = e.target.closest("[data-reroll]");
+  if (rr){ const i = +rr.dataset.reroll; const n = pickNames(1, draft.teams.map(x=>x.name.replace(/^team\s+/i,"")))[0]; draft.teams[i].name = n.name; draft.teams[i].emoji = n.emoji; renderNew(); return; }
+  const sq = e.target.closest(".squad"); if (sq && T){ selTeam = +sq.dataset.team; renderSquads(T); return; }
+  const hc = e.target.closest(".hcard");
+  if (hc){ const id = hc.dataset.tid; followCurrent = id === INDEX.current; location.hash = followCurrent ? "" : "t=" + id; openTournament(id).then(ok=>{ if(ok) showTab("schedule"); }); }
+});
+function showTab(name){
   document.querySelectorAll("nav button,section").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active"); $(b.dataset.tab).classList.add("active");
-  safeRender(true);
-});
+  document.querySelector(`nav button[data-tab="${name}"]`).classList.add("active"); $(name).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{ showTab(b.dataset.tab); if (b.dataset.tab==="newt" && isAdmin()) renderNew(); else safeRender(); });
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden && ROLE) pull(); });
 window.addEventListener("beforeunload", e=>{ if(dirty||saving){ e.preventDefault(); e.returnValue=""; } });
 
-/* ---------- Boot ---------- */
+/* ================= Boot ================= */
 ROLE = ss.get("cc_role"); TOKEN = ss.get("cc_token") || null;
 if (ROLE) start(); else $("login").classList.add("show");
 </script>
