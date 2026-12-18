@@ -417,9 +417,17 @@ function roundRobin(ids){
   }
   return rounds;
 }
-function leagueQueue(teams, format){
+function leagueQueue(teams, format, games){
   const groups = format==="groups" ? ["A","B"].map(g=>teams.map((x,i)=>i).filter(i=>teams[i].group===g)) : [teams.map((x,i)=>i)];
-  const rr = groups.map(roundRobin), maxR = Math.max(...rr.map(r=>r.length));
+  let rr = groups.map(roundRobin);
+  // "Games per team": take whole rounds (every team plays once per round, nobody meets the same team twice)
+  // until each team has played at least that many games.
+  if (format !== "groups" && games > 0 && games < teams.length - 1){
+    const cnt = teams.map(()=>0), keep = [];
+    for (const round of rr[0]){ if (cnt.every(c=>c>=games)) break; keep.push(round); round.forEach(([a,b])=>{ cnt[a]++; cnt[b]++; }); }
+    rr = [keep];
+  }
+  const maxR = Math.max(...rr.map(r=>r.length));
   const queue = [];
   for (let r=0;r<maxR;r++) rr.forEach((rounds,gi)=>(rounds[r]||[]).forEach(([a,b])=>queue.push({ a, b, group: format==="groups" ? "AB"[gi] : undefined })));
   return queue;
@@ -462,10 +470,10 @@ function tryPlan(queue, nTeams, courts, d, strictEnd){
   return out.concat(po);
 }
 // Works out the longest match length (in whole minutes) that fits, unless a fixed length is given.
-function planMatches(teams, format, courts, fixedLen){
+function planMatches(teams, format, courts, fixedLen, games){
   courts = courts.filter(c => toMin(c.end) > toMin(c.start));
   if (!courts.length) return { matches: null, len: 0, fits: false, courts };
-  const queue = leagueQueue(teams, format), n = teams.length;
+  const queue = leagueQueue(teams, format, games), n = teams.length;
   if (fixedLen){
     const m = tryPlan(queue, n, courts, fixedLen, true);
     return m ? { matches: m, len: fixedLen, fits: true, courts } : { matches: tryPlan(queue, n, courts, fixedLen, false), len: fixedLen, fits: false, courts };
@@ -474,7 +482,7 @@ function planMatches(teams, format, courts, fixedLen){
   for (let d = Math.max(5, Math.floor(total / count)); d >= 5; d--){ const m = tryPlan(queue, n, courts, d, true); if (m) return { matches: m, len: d, fits: true, courts }; }
   return { matches: tryPlan(queue, n, courts, 10, false), len: 10, fits: false, courts };
 }
-const resolveFormat = (f, n) => n < 6 ? "league" : f === "auto" ? (n >= 8 ? "groups" : "league") : f;
+const resolveFormat = (f, n) => (f === "groups" && n >= 6) ? "groups" : "league";
 
 /* ================= Team builder ================= */
 function parsePlayers(text){
@@ -880,7 +888,7 @@ function renderSettings(full){
   $("clear").onclick = () => { if (confirm("Clear all scores in this tournament for everyone?")){ T.scores = {}; el.dataset.built = ""; render(true); queueSave(); toast("Scores cleared"); } };
   if ($("mkCur")) $("mkCur").onclick = () => setCurrent(VIEW_ID);
   if ($("rebuild")) $("rebuild").onclick = () => {
-    const plan = planMatches(T.teams, T.format, T.courtList, Number(T.matchLenSetting) || 0);
+    const plan = planMatches(T.teams, T.format, T.courtList, Number(T.matchLenSetting) || 0, T.gamesPerTeam || 0);
     if (!plan.matches) return toast("Check the court times", true);
     if (!plan.fits && !confirm(`It doesn't fit in those hours. With ${plan.len}-minute matches it would finish at ${fmtTime(Math.max(...plan.matches.map(m=>m.start))+plan.len)}. Use it anyway?`)) return;
     T.courtList = plan.courts; T.matchMin = plan.len; T.matches = plan.matches; T.scores = {};
@@ -896,7 +904,7 @@ async function setCurrent(id){
 
 /* ---------- New tournament (admin) ---------- */
 function newDraft(){
-  return { title: "Court Clash", date: todayIST(), size: 2, format: "auto", matchLen: "",
+  return { title: "Court Clash", date: todayIST(), size: 2, format: "league", matchLen: "12", games: "5",
     courts: [ { name:"Court 1", start:"19:00", end:"21:00" }, { name:"Court 2", start:"19:00", end:"21:00" }, { name:"Court 3", start:"19:00", end:"20:00" } ],
     playersText: DEFAULT_PLAYERS, apartText: DEFAULT_APART, teams: null };
 }
@@ -905,20 +913,22 @@ function draftPlan(){
   const nT = draft.teams ? draft.teams.length : Math.max(2, Math.floor(players.length / draft.size));
   const fmt = resolveFormat(draft.format, nT);
   const fake = Array.from({length:nT},(x,i)=>({ group: fmt==="groups" ? (i < Math.ceil(nT/2) ? "A" : "B") : undefined }));
-  return { nT, fmt, players, plan: planMatches(fake, fmt, draft.courts, Number(draft.matchLen) || 0) };
+  return { nT, fmt, players, plan: planMatches(fake, fmt, draft.courts, Number(draft.matchLen) || 0, fmt==="league" ? Number(draft.games) || 0 : 0) };
 }
 function draftInfo(){
   const { players, dups } = parsePlayers(draft.playersText);
   const { unknown } = parseApart(draft.apartText, players);
   const { nT, fmt, plan } = draftPlan(), extra = players.length % draft.size;
   let h = `<b>${players.length} players → ${nT} teams</b>${extra ? ` <span class="warn">(${extra} extra player${extra>1?"s":""} will join some teams)</span>` : ""}<br>
-    Format: <b>${fmt==="groups" ? `Two groups (${Math.ceil(nT/2)} + ${Math.floor(nT/2)} teams)` : "One league, everyone plays everyone"}</b>, then ${nT>=4?"semi-finals and a Final":"a Final"}<br>`;
+    Format: <b>${fmt==="groups" ? `Two groups (${Math.ceil(nT/2)} + ${Math.floor(nT/2)} teams)` : "One league, no groups"}</b>, then ${nT>=4?"semi-finals (top 4) and a Final":"a Final"}<br>`;
   if (!plan.matches) return h + `<span class="bad">Add at least one court with an end time after its start time.</span>`;
   const ms = plan.matches, lg = ms.filter(m=>m.stage==="league").length, endAt = Math.max(...ms.map(m=>m.start)) + plan.len;
   const perCourt = plan.courts.map((c,i)=>`${esc(c.name)}: ${ms.filter(m=>m.court===i+1).length}`).join(" · ");
+  const gp = Array.from({length:nT},(x,i)=>ms.filter(m=>m.stage==="league"&&(m.a===i||m.b===i)).length), gmin = Math.min(...gp), gmax = Math.max(...gp);
+  const free = plan.courts.reduce((s2,c)=>s2 + Math.floor((toMin(c.end)-toMin(c.start))/plan.len), 0) - ms.length;
   h += `${plan.courts.length} court${plan.courts.length>1?"s":""} · <b>${totalHoursText(plan.courts)}</b> of court time · ${lg} league + ${ms.length-lg} playoff matches<br>
-    <b>Every match is ${plan.len} minutes</b> · starts ${fmtTime(Math.min(...ms.map(m=>m.start)))}, Final ends ${fmtTime(endAt)}<br>
-    Matches per court: ${perCourt}`;
+    <b>Every team plays ${gmin===gmax ? gmin : gmin+"–"+gmax} league games</b> · <b>every match is ${plan.len} minutes</b> · starts ${fmtTime(Math.min(...ms.map(m=>m.start)))}, Final ends ${fmtTime(endAt)}<br>
+    Matches per court: ${perCourt}${plan.fits && free > 0 ? ` · ${free} empty slot${free>1?"s":""} left` : ""}`;
   if (!plan.fits) h += `<br><span class="bad">⚠️ Doesn't fit in the court hours: it would run until ${fmtTime(endAt)}. Add court time, shorten the match length, or choose fewer teams.</span>`;
   else if (plan.len < 8) h += `<br><span class="warn">⚠️ Matches are short. Try "Two groups", another court, or later end times.</span>`;
   if (dups.length) h += `<br><span class="warn">Listed twice (ignored): ${dups.map(esc).join(", ")}</span>`;
@@ -935,9 +945,9 @@ function renderNew(){
     <div><label>Date</label><input class="field" type="date" data-d="date" value="${esc(draft.date)}"></div>
     <div><label>Players per team</label><select class="field" data-d="size">${[1,2,3,4].map(n=>`<option ${+draft.size===n?"selected":""}>${n}</option>`).join("")}</select></div>
     <div><label>Format</label><select class="field" data-d="format">
-      <option value="auto" ${draft.format==="auto"?"selected":""}>Auto (best fit)</option>
-      <option value="league" ${draft.format==="league"?"selected":""}>One league</option>
+      <option value="league" ${draft.format!=="groups"?"selected":""}>One league (no groups)</option>
       <option value="groups" ${draft.format==="groups"?"selected":""}>Two groups</option></select></div>
+    <div><label>Games per team (league)</label><input class="field" data-d="games" inputmode="numeric" placeholder="Everyone plays everyone" value="${esc(draft.games)}" ${draft.format==="groups"?"disabled":""}></div>
     <div><label>Match length (minutes)</label><input class="field" data-d="matchLen" inputmode="numeric" placeholder="Auto: fit the hours" value="${esc(draft.matchLen)}"></div>
   </div>
   <h3>🏟️ Courts and their hours</h3>
@@ -975,7 +985,8 @@ async function createTournament(){
   if (teams.length < 2) return toast("Need at least 2 teams", true);
   const fmt = resolveFormat(draft.format, teams.length);
   if (fmt === "groups") teams.forEach((x,i)=>x.group = i < Math.ceil(teams.length/2) ? "A" : "B");
-  const plan = planMatches(teams, fmt, draft.courts.map(c=>({ name: c.name.trim() || "Court", start: c.start, end: c.end })), Number(draft.matchLen) || 0);
+  const games = fmt==="league" ? Number(draft.games) || 0 : 0;
+  const plan = planMatches(teams, fmt, draft.courts.map(c=>({ name: c.name.trim() || "Court", start: c.start, end: c.end })), Number(draft.matchLen) || 0, games);
   if (!plan.matches) return toast("Add at least one court with an end time after its start time", true);
   const endAt = Math.max(...plan.matches.map(m=>m.start)) + plan.len;
   let id = draft.date || todayIST(), k = 1;
@@ -984,7 +995,7 @@ async function createTournament(){
 ⚠️ It runs past the court hours, until ${fmtTime(endAt)}.`}
 It becomes the current tournament for everyone.`)) return;
   const t = { schema:3, id, title: draft.title.trim() || "Court Clash", date: draft.date,
-    courtList: plan.courts, matchMin: plan.len, matchLenSetting: draft.matchLen || "",
+    courtList: plan.courts, matchMin: plan.len, matchLenSetting: draft.matchLen || "", gamesPerTeam: games,
     start: hhmm(Math.min(...plan.matches.map(m=>m.start))), end: hhmm(endAt), courts: plan.courts.length,
     winPts: 2, format: fmt, teams, matches: plan.matches, scores: {} };
   $("dCreate").disabled = true; $("dCreate").textContent = "Creating…";
