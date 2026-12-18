@@ -1,6 +1,35 @@
 {
-  "current": "2026-12-17",
+  "current": "2026-12-18",
   "tournaments": [
+    {
+      "id": "2026-12-18",
+      "title": "Court Clash",
+      "date": "2026-12-18",
+      "file": "data/2026-12-18.json",
+      "teams": [
+        "🎵 Team Ala Vaikunthapurramuloo",
+        "🔥 Team Arjun Reddy",
+        "🐒 Team Hanu-Man",
+        "🎻 Team Geetha Govindam",
+        "🛕 Team Chatrapathi",
+        "😎 Team Pokiri",
+        "💌 Team Sita Ramam",
+        "🌋 Team Temper"
+      ],
+      "names": [
+        "Team Ala Vaikunthapurramuloo",
+        "Team Arjun Reddy",
+        "Team Hanu-Man",
+        "Team Geetha Govindam",
+        "Team Chatrapathi",
+        "Team Pokiri",
+        "Team Sita Ramam",
+        "Team Temper"
+      ],
+      "champion": null,
+      "status": "Not started",
+      "played": "0/15"
+    },
     {
       "id": "2026-12-17",
       "title": "Court Clash",
