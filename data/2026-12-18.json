@@ -1,0 +1,221 @@
+{
+  "schema": 3,
+  "id": "2026-12-18",
+  "title": "Court Clash",
+  "date": "2026-12-18",
+  "courtList": [
+    {
+      "name": "Court 1",
+      "start": "19:00",
+      "end": "21:00"
+    },
+    {
+      "name": "Court 2",
+      "start": "19:00",
+      "end": "21:00"
+    },
+    {
+      "name": "Court 3",
+      "start": "19:00",
+      "end": "20:00"
+    }
+  ],
+  "matchMin": 17,
+  "matchLenSetting": "",
+  "start": "19:00",
+  "end": "20:59",
+  "courts": 3,
+  "winPts": 2,
+  "format": "groups",
+  "teams": [
+    {
+      "name": "Team Ala Vaikunthapurramuloo",
+      "emoji": "🎵",
+      "members": "Srikanth, Dhanush",
+      "group": "A"
+    },
+    {
+      "name": "Team Arjun Reddy",
+      "emoji": "🔥",
+      "members": "K.Sai, Dheeraj",
+      "group": "A"
+    },
+    {
+      "name": "Team Hanu-Man",
+      "emoji": "🐒",
+      "members": "Vardhan, Nivas",
+      "group": "A"
+    },
+    {
+      "name": "Team Geetha Govindam",
+      "emoji": "🎻",
+      "members": "Gopinath, gopi vinay",
+      "group": "A"
+    },
+    {
+      "name": "Team Chatrapathi",
+      "emoji": "🛕",
+      "members": "Mohin, Akash",
+      "group": "B"
+    },
+    {
+      "name": "Team Pokiri",
+      "emoji": "😎",
+      "members": "Anji, Charan",
+      "group": "B"
+    },
+    {
+      "name": "Team Sita Ramam",
+      "emoji": "💌",
+      "members": "Rk, Sriman",
+      "group": "B"
+    },
+    {
+      "name": "Team Temper",
+      "emoji": "🌋",
+      "members": "Rahul, Chaitu",
+      "group": "B"
+    }
+  ],
+  "matches": [
+    {
+      "id": "M1",
+      "stage": "league",
+      "start": 1140,
+      "court": 1,
+      "a": 0,
+      "b": 3,
+      "no": 1,
+      "group": "A"
+    },
+    {
+      "id": "M2",
+      "stage": "league",
+      "start": 1140,
+      "court": 2,
+      "a": 1,
+      "b": 2,
+      "no": 2,
+      "group": "A"
+    },
+    {
+      "id": "M3",
+      "stage": "league",
+      "start": 1140,
+      "court": 3,
+      "a": 4,
+      "b": 7,
+      "no": 3,
+      "group": "B"
+    },
+    {
+      "id": "M4",
+      "stage": "league",
+      "start": 1157,
+      "court": 1,
+      "a": 5,
+      "b": 6,
+      "no": 4,
+      "group": "B"
+    },
+    {
+      "id": "M5",
+      "stage": "league",
+      "start": 1157,
+      "court": 2,
+      "a": 2,
+      "b": 0,
+      "no": 5,
+      "group": "A"
+    },
+    {
+      "id": "M6",
+      "stage": "league",
+      "start": 1157,
+      "court": 3,
+      "a": 1,
+      "b": 3,
+      "no": 6,
+      "group": "A"
+    },
+    {
+      "id": "M7",
+      "stage": "league",
+      "start": 1174,
+      "court": 1,
+      "a": 6,
+      "b": 4,
+      "no": 7,
+      "group": "B"
+    },
+    {
+      "id": "M8",
+      "stage": "league",
+      "start": 1174,
+      "court": 2,
+      "a": 5,
+      "b": 7,
+      "no": 8,
+      "group": "B"
+    },
+    {
+      "id": "M9",
+      "stage": "league",
+      "start": 1174,
+      "court": 3,
+      "a": 0,
+      "b": 1,
+      "no": 9,
+      "group": "A"
+    },
+    {
+      "id": "M10",
+      "stage": "league",
+      "start": 1191,
+      "court": 1,
+      "a": 2,
+      "b": 3,
+      "no": 10,
+      "group": "A"
+    },
+    {
+      "id": "M11",
+      "stage": "league",
+      "start": 1191,
+      "court": 2,
+      "a": 4,
+      "b": 5,
+      "no": 11,
+      "group": "B"
+    },
+    {
+      "id": "M12",
+      "stage": "league",
+      "start": 1208,
+      "court": 1,
+      "a": 6,
+      "b": 7,
+      "no": 12,
+      "group": "B"
+    },
+    {
+      "id": "SF1",
+      "stage": "SF1",
+      "start": 1225,
+      "court": 1
+    },
+    {
+      "id": "SF2",
+      "stage": "SF2",
+      "start": 1225,
+      "court": 2
+    },
+    {
+      "id": "F",
+      "stage": "F",
+      "start": 1242,
+      "court": 1
+    }
+  ],
+  "scores": {}
+}
