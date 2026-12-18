@@ -1,1 +1,113 @@
-
+{
+  "version": 5,
+  "title": "COURT CLASH",
+  "start": "19:00",
+  "duration": 12,
+  "winPts": 2,
+  "teams": [
+    {
+      "name": "Team Sahoo",
+      "emoji": "🔥",
+      "members": "Rahul, Gopi Vinay"
+    },
+    {
+      "name": "Team OG",
+      "emoji": "⚔️",
+      "members": "Sriman, Dheeraj"
+    },
+    {
+      "name": "Team Aagadu",
+      "emoji": "/̵͇̿̿/’̿’̿ ̿ ̿̿ ̿̿ ̿̿",
+      "members": "Akash, Nivas"
+    },
+    {
+      "name": "Team Devara",
+      "emoji": "🌊",
+      "members": "Chaitanya, Mohin"
+    },
+    {
+      "name": "Team DNK",
+      "emoji": "😈",
+      "members": "Rama Krishna, Gopinath"
+    },
+    {
+      "name": "Team Mirchi",
+      "emoji": "🌶️",
+      "members": "K.Sai, Charan"
+    }
+  ],
+  "scores": {
+    "L0-1": [
+      "19",
+      "21"
+    ],
+    "L0-0": [
+      "14",
+      "21"
+    ],
+    "L1-0": [
+      "21",
+      "14"
+    ],
+    "L1-1": [
+      "20",
+      "22"
+    ],
+    "L2-0": [
+      "21",
+      "17"
+    ],
+    "L2-1": [
+      "18",
+      "21"
+    ],
+    "L3-1": [
+      "4",
+      "21"
+    ],
+    "L3-0": [
+      "18",
+      "21"
+    ],
+    "L4-1": [
+      "17",
+      "21"
+    ],
+    "L4-0": [
+      "17",
+      "21"
+    ],
+    "L5-0": [
+      "12",
+      "21"
+    ],
+    "L5-1": [
+      "21",
+      "13"
+    ],
+    "L6-0": [
+      "21",
+      "10"
+    ],
+    "L6-1": [
+      "21",
+      "10"
+    ],
+    "L7-0": [
+      "21",
+      "13"
+    ],
+    "SF1": [
+      "21",
+      "15"
+    ],
+    "SF2": [
+      "20",
+      "22"
+    ],
+    "F": [
+      "21",
+      "16"
+    ]
+  }
+}
