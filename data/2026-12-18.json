@@ -20,10 +20,10 @@
       "end": "20:00"
     }
   ],
-  "matchMin": 17,
-  "matchLenSetting": "",
+  "matchMin": 12,
+  "matchLenSetting": "12",
   "start": "19:00",
-  "end": "20:59",
+  "end": "20:12",
   "courts": 3,
   "winPts": 2,
   "format": "groups",
@@ -111,7 +111,7 @@
     {
       "id": "M4",
       "stage": "league",
-      "start": 1157,
+      "start": 1152,
       "court": 1,
       "a": 5,
       "b": 6,
@@ -121,7 +121,7 @@
     {
       "id": "M5",
       "stage": "league",
-      "start": 1157,
+      "start": 1152,
       "court": 2,
       "a": 2,
       "b": 0,
@@ -131,7 +131,7 @@
     {
       "id": "M6",
       "stage": "league",
-      "start": 1157,
+      "start": 1152,
       "court": 3,
       "a": 1,
       "b": 3,
@@ -141,7 +141,7 @@
     {
       "id": "M7",
       "stage": "league",
-      "start": 1174,
+      "start": 1164,
       "court": 1,
       "a": 6,
       "b": 4,
@@ -151,7 +151,7 @@
     {
       "id": "M8",
       "stage": "league",
-      "start": 1174,
+      "start": 1164,
       "court": 2,
       "a": 5,
       "b": 7,
@@ -161,7 +161,7 @@
     {
       "id": "M9",
       "stage": "league",
-      "start": 1174,
+      "start": 1164,
       "court": 3,
       "a": 0,
       "b": 1,
@@ -171,7 +171,7 @@
     {
       "id": "M10",
       "stage": "league",
-      "start": 1191,
+      "start": 1176,
       "court": 1,
       "a": 2,
       "b": 3,
@@ -181,7 +181,7 @@
     {
       "id": "M11",
       "stage": "league",
-      "start": 1191,
+      "start": 1176,
       "court": 2,
       "a": 4,
       "b": 5,
@@ -191,8 +191,8 @@
     {
       "id": "M12",
       "stage": "league",
-      "start": 1208,
-      "court": 1,
+      "start": 1176,
+      "court": 3,
       "a": 6,
       "b": 7,
       "no": 12,
@@ -201,19 +201,19 @@
     {
       "id": "SF1",
       "stage": "SF1",
-      "start": 1225,
+      "start": 1188,
       "court": 1
     },
     {
       "id": "SF2",
       "stage": "SF2",
-      "start": 1225,
+      "start": 1188,
       "court": 2
     },
     {
       "id": "F",
       "stage": "F",
-      "start": 1242,
+      "start": 1200,
       "court": 1
     }
   ],
