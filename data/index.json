@@ -1,0 +1,30 @@
+{
+  "current": "2026-12-17",
+  "tournaments": [
+    {
+      "id": "2026-12-17",
+      "title": "Court Clash",
+      "date": "2026-12-17",
+      "file": "data/2026-12-17.json",
+      "teams": [
+        "🔥 Team Sahoo",
+        "⚔️ Team OG",
+        "/̵͇̿̿/’̿’̿ ̿ ̿̿ ̿̿ ̿̿ Team Aagadu",
+        "🌊 Team Devara",
+        "😈 Team DNK",
+        "🌶️ Team Mirchi"
+      ],
+      "names": [
+        "Team Sahoo",
+        "Team OG",
+        "Team Aagadu",
+        "Team Devara",
+        "Team DNK",
+        "Team Mirchi"
+      ],
+      "champion": "/̵͇̿̿/’̿’̿ ̿ ̿̿ ̿̿ ̿̿ Team Aagadu (Akash, Nivas)",
+      "status": "Completed",
+      "played": "18/18"
+    }
+  ]
+}
