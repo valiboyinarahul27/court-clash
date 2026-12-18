@@ -23,7 +23,7 @@
   "matchMin": 12,
   "matchLenSetting": "12",
   "start": "19:00",
-  "end": "20:12",
+  "end": "21:00",
   "courts": 3,
   "winPts": 2,
   "format": "leauge",
@@ -31,50 +31,42 @@
     {
       "name": "Team Ala Vaikunthapurramuloo",
       "emoji": "🎵",
-      "members": "Srikanth, Dhanush",
-      "group": "A"
+      "members": "Srikanth, Dhanush"
     },
     {
       "name": "Team Arjun Reddy",
       "emoji": "🔥",
-      "members": "K.Sai, Dheeraj",
-      "group": "A"
+      "members": "K.Sai, Dheeraj"
     },
     {
       "name": "Team Hanu-Man",
       "emoji": "🐒",
-      "members": "Vardhan, Nivas",
-      "group": "A"
+      "members": "Vardhan, Nivas"
     },
     {
       "name": "Team Geetha Govindam",
       "emoji": "🎻",
-      "members": "Gopinath, gopi vinay",
-      "group": "A"
+      "members": "Gopinath, gopi vinay"
     },
     {
       "name": "Team Chatrapathi",
       "emoji": "🛕",
-      "members": "Mohin, Akash",
-      "group": "B"
+      "members": "Mohin, Akash"
     },
     {
       "name": "Team Pokiri",
       "emoji": "😎",
-      "members": "Anji, Charan",
-      "group": "B"
+      "members": "Anji, Charan"
     },
     {
       "name": "Team Sita Ramam",
       "emoji": "💌",
-      "members": "Rk, Sriman",
-      "group": "B"
+      "members": "Rk, Sriman"
     },
     {
       "name": "Team Temper",
       "emoji": "🌋",
-      "members": "Rahul, Chaitu",
-      "group": "B"
+      "members": "Rahul, Chaitu"
     }
   ],
   "matches": [
@@ -84,9 +76,8 @@
       "start": 1140,
       "court": 1,
       "a": 0,
-      "b": 3,
-      "no": 1,
-      "group": "A"
+      "b": 7,
+      "no": 1
     },
     {
       "id": "M2",
@@ -94,69 +85,62 @@
       "start": 1140,
       "court": 2,
       "a": 1,
-      "b": 2,
-      "no": 2,
-      "group": "A"
+      "b": 6,
+      "no": 2
     },
     {
       "id": "M3",
       "stage": "league",
       "start": 1140,
       "court": 3,
-      "a": 4,
-      "b": 7,
-      "no": 3,
-      "group": "B"
+      "a": 2,
+      "b": 5,
+      "no": 3
     },
     {
       "id": "M4",
       "stage": "league",
       "start": 1152,
       "court": 1,
-      "a": 5,
-      "b": 6,
-      "no": 4,
-      "group": "B"
+      "a": 3,
+      "b": 4,
+      "no": 4
     },
     {
       "id": "M5",
       "stage": "league",
       "start": 1152,
       "court": 2,
-      "a": 2,
-      "b": 0,
-      "no": 5,
-      "group": "A"
+      "a": 0,
+      "b": 6,
+      "no": 5
     },
     {
       "id": "M6",
       "stage": "league",
       "start": 1152,
       "court": 3,
-      "a": 1,
-      "b": 3,
-      "no": 6,
-      "group": "A"
+      "a": 7,
+      "b": 5,
+      "no": 6
     },
     {
       "id": "M7",
       "stage": "league",
       "start": 1164,
       "court": 1,
-      "a": 6,
+      "a": 1,
       "b": 4,
-      "no": 7,
-      "group": "B"
+      "no": 7
     },
     {
       "id": "M8",
       "stage": "league",
       "start": 1164,
       "court": 2,
-      "a": 5,
-      "b": 7,
-      "no": 8,
-      "group": "B"
+      "a": 2,
+      "b": 3,
+      "no": 8
     },
     {
       "id": "M9",
@@ -164,56 +148,124 @@
       "start": 1164,
       "court": 3,
       "a": 0,
-      "b": 1,
-      "no": 9,
-      "group": "A"
+      "b": 5,
+      "no": 9
     },
     {
       "id": "M10",
       "stage": "league",
       "start": 1176,
       "court": 1,
-      "a": 2,
-      "b": 3,
-      "no": 10,
-      "group": "A"
+      "a": 6,
+      "b": 4,
+      "no": 10
     },
     {
       "id": "M11",
       "stage": "league",
       "start": 1176,
       "court": 2,
-      "a": 4,
-      "b": 5,
-      "no": 11,
-      "group": "B"
+      "a": 7,
+      "b": 3,
+      "no": 11
     },
     {
       "id": "M12",
       "stage": "league",
       "start": 1176,
       "court": 3,
+      "a": 1,
+      "b": 2,
+      "no": 12
+    },
+    {
+      "id": "M13",
+      "stage": "league",
+      "start": 1188,
+      "court": 1,
+      "a": 0,
+      "b": 4,
+      "no": 13
+    },
+    {
+      "id": "M14",
+      "stage": "league",
+      "start": 1188,
+      "court": 2,
+      "a": 5,
+      "b": 3,
+      "no": 14
+    },
+    {
+      "id": "M15",
+      "stage": "league",
+      "start": 1188,
+      "court": 3,
+      "a": 6,
+      "b": 2,
+      "no": 15
+    },
+    {
+      "id": "M16",
+      "stage": "league",
+      "start": 1200,
+      "court": 1,
+      "a": 7,
+      "b": 1,
+      "no": 16
+    },
+    {
+      "id": "M17",
+      "stage": "league",
+      "start": 1200,
+      "court": 2,
+      "a": 0,
+      "b": 3,
+      "no": 17
+    },
+    {
+      "id": "M18",
+      "stage": "league",
+      "start": 1212,
+      "court": 1,
+      "a": 4,
+      "b": 2,
+      "no": 18
+    },
+    {
+      "id": "M19",
+      "stage": "league",
+      "start": 1212,
+      "court": 2,
+      "a": 5,
+      "b": 1,
+      "no": 19
+    },
+    {
+      "id": "M20",
+      "stage": "league",
+      "start": 1224,
+      "court": 1,
       "a": 6,
       "b": 7,
-      "no": 12,
-      "group": "B"
+      "no": 20
     },
     {
       "id": "SF1",
       "stage": "SF1",
-      "start": 1188,
+      "start": 1236,
       "court": 1
     },
     {
       "id": "SF2",
       "stage": "SF2",
-      "start": 1188,
+      "start": 1236,
       "court": 2
     },
     {
       "id": "F",
       "stage": "F",
-      "start": 1200,
+      "start": 1248,
       "court": 1
     }
   ],
