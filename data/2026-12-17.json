@@ -1,9 +1,13 @@
 {
-  "version": 5,
-  "title": "COURT CLASH",
+  "schema": 2,
+  "id": "2026-12-17",
+  "title": "Court Clash",
+  "date": "2026-12-17",
   "start": "19:00",
-  "duration": 12,
+  "end": "21:00",
+  "courts": 2,
   "winPts": 2,
+  "format": "league",
   "teams": [
     {
       "name": "Team Sahoo",
@@ -34,6 +38,161 @@
       "name": "Team Mirchi",
       "emoji": "🌶️",
       "members": "K.Sai, Charan"
+    }
+  ],
+  "matches": [
+    {
+      "id": "L0-0",
+      "stage": "league",
+      "slot": 0,
+      "court": 1,
+      "a": 1,
+      "b": 3,
+      "no": 1
+    },
+    {
+      "id": "L0-1",
+      "stage": "league",
+      "slot": 0,
+      "court": 2,
+      "a": 0,
+      "b": 5,
+      "no": 2
+    },
+    {
+      "id": "L1-0",
+      "stage": "league",
+      "slot": 1,
+      "court": 1,
+      "a": 2,
+      "b": 3,
+      "no": 3
+    },
+    {
+      "id": "L1-1",
+      "stage": "league",
+      "slot": 1,
+      "court": 2,
+      "a": 1,
+      "b": 4,
+      "no": 4
+    },
+    {
+      "id": "L2-0",
+      "stage": "league",
+      "slot": 2,
+      "court": 1,
+      "a": 2,
+      "b": 5,
+      "no": 5
+    },
+    {
+      "id": "L2-1",
+      "stage": "league",
+      "slot": 2,
+      "court": 2,
+      "a": 0,
+      "b": 4,
+      "no": 6
+    },
+    {
+      "id": "L3-0",
+      "stage": "league",
+      "slot": 3,
+      "court": 1,
+      "a": 3,
+      "b": 5,
+      "no": 7
+    },
+    {
+      "id": "L3-1",
+      "stage": "league",
+      "slot": 3,
+      "court": 2,
+      "a": 0,
+      "b": 1,
+      "no": 8
+    },
+    {
+      "id": "L4-0",
+      "stage": "league",
+      "slot": 4,
+      "court": 1,
+      "a": 4,
+      "b": 5,
+      "no": 9
+    },
+    {
+      "id": "L4-1",
+      "stage": "league",
+      "slot": 4,
+      "court": 2,
+      "a": 1,
+      "b": 2,
+      "no": 10
+    },
+    {
+      "id": "L5-0",
+      "stage": "league",
+      "slot": 5,
+      "court": 1,
+      "a": 0,
+      "b": 2,
+      "no": 11
+    },
+    {
+      "id": "L5-1",
+      "stage": "league",
+      "slot": 5,
+      "court": 2,
+      "a": 3,
+      "b": 4,
+      "no": 12
+    },
+    {
+      "id": "L6-0",
+      "stage": "league",
+      "slot": 6,
+      "court": 1,
+      "a": 1,
+      "b": 5,
+      "no": 13
+    },
+    {
+      "id": "L6-1",
+      "stage": "league",
+      "slot": 6,
+      "court": 2,
+      "a": 0,
+      "b": 3,
+      "no": 14
+    },
+    {
+      "id": "L7-0",
+      "stage": "league",
+      "slot": 7,
+      "court": 1,
+      "a": 2,
+      "b": 4,
+      "no": 15
+    },
+    {
+      "id": "SF1",
+      "stage": "SF1",
+      "slot": 8,
+      "court": 1
+    },
+    {
+      "id": "SF2",
+      "stage": "SF2",
+      "slot": 8,
+      "court": 2
+    },
+    {
+      "id": "F",
+      "stage": "F",
+      "slot": 9,
+      "court": 1
     }
   ],
   "scores": {
