@@ -1,0 +1,273 @@
+{
+  "schema": 3,
+  "id": "2026-12-29",
+  "title": "Court Clash",
+  "date": "2026-12-29",
+  "courtList": [
+    {
+      "name": "Court 1",
+      "start": "19:00",
+      "end": "21:00"
+    },
+    {
+      "name": "Court 2",
+      "start": "19:00",
+      "end": "21:00"
+    }
+  ],
+  "matchMin": 12,
+  "matchLenSetting": "12",
+  "gamesPerTeam": 6,
+  "start": "19:00",
+  "end": "21:36",
+  "courts": 2,
+  "winPts": 2,
+  "format": "league",
+  "teams": [
+    {
+      "name": "Team Kalki",
+      "emoji": "🔱",
+      "members": "Dheeraj, Charan"
+    },
+    {
+      "name": "Team Legend",
+      "emoji": "🦸",
+      "members": "Ramakrishna,Surya"
+    },
+    {
+      "name": "Team Leader",
+      "emoji": "📢",
+      "members": "Rahul, Dhanush"
+    },
+    {
+      "name": "Team Dookudu",
+      "emoji": "💥",
+      "members": "Gopi vinay, Mahendra"
+    },
+    {
+      "name": "Team Major",
+      "emoji": "🎖️",
+      "members": "Mohin, Chaitanya"
+    },
+    {
+      "name": "Team Julayi",
+      "emoji": "🎲",
+      "members": "K.Sai, Pradeep"
+    },
+    {
+      "name": "Team Eega",
+      "emoji": "🪰",
+      "members": "Gopinath , Sriman"
+    }
+  ],
+  "matches": [
+    {
+      "id": "M1",
+      "stage": "league",
+      "start": 1140,
+      "court": 1,
+      "a": 1,
+      "b": 6,
+      "no": 1
+    },
+    {
+      "id": "M2",
+      "stage": "league",
+      "start": 1140,
+      "court": 2,
+      "a": 2,
+      "b": 5,
+      "no": 2
+    },
+    {
+      "id": "M3",
+      "stage": "league",
+      "start": 1152,
+      "court": 1,
+      "a": 3,
+      "b": 4,
+      "no": 3
+    },
+    {
+      "id": "M4",
+      "stage": "league",
+      "start": 1152,
+      "court": 2,
+      "a": 6,
+      "b": 0,
+      "no": 4
+    },
+    {
+      "id": "M5",
+      "stage": "league",
+      "start": 1164,
+      "court": 1,
+      "a": 1,
+      "b": 2,
+      "no": 5
+    },
+    {
+      "id": "M6",
+      "stage": "league",
+      "start": 1164,
+      "court": 2,
+      "a": 0,
+      "b": 5,
+      "no": 6
+    },
+    {
+      "id": "M7",
+      "stage": "league",
+      "start": 1176,
+      "court": 1,
+      "a": 6,
+      "b": 4,
+      "no": 7
+    },
+    {
+      "id": "M8",
+      "stage": "league",
+      "start": 1176,
+      "court": 2,
+      "a": 3,
+      "b": 2,
+      "no": 8
+    },
+    {
+      "id": "M9",
+      "stage": "league",
+      "start": 1188,
+      "court": 1,
+      "a": 5,
+      "b": 1,
+      "no": 9
+    },
+    {
+      "id": "M10",
+      "stage": "league",
+      "start": 1188,
+      "court": 2,
+      "a": 4,
+      "b": 0,
+      "no": 10
+    },
+    {
+      "id": "M11",
+      "stage": "league",
+      "start": 1200,
+      "court": 1,
+      "a": 2,
+      "b": 6,
+      "no": 11
+    },
+    {
+      "id": "M12",
+      "stage": "league",
+      "start": 1200,
+      "court": 2,
+      "a": 4,
+      "b": 1,
+      "no": 12
+    },
+    {
+      "id": "M13",
+      "stage": "league",
+      "start": 1212,
+      "court": 1,
+      "a": 3,
+      "b": 5,
+      "no": 13
+    },
+    {
+      "id": "M14",
+      "stage": "league",
+      "start": 1212,
+      "court": 2,
+      "a": 4,
+      "b": 2,
+      "no": 14
+    },
+    {
+      "id": "M15",
+      "stage": "league",
+      "start": 1224,
+      "court": 1,
+      "a": 0,
+      "b": 1,
+      "no": 15
+    },
+    {
+      "id": "M16",
+      "stage": "league",
+      "start": 1224,
+      "court": 2,
+      "a": 6,
+      "b": 5,
+      "no": 16
+    },
+    {
+      "id": "M17",
+      "stage": "league",
+      "start": 1236,
+      "court": 1,
+      "a": 0,
+      "b": 3,
+      "no": 17
+    },
+    {
+      "id": "M18",
+      "stage": "league",
+      "start": 1236,
+      "court": 2,
+      "a": 4,
+      "b": 5,
+      "no": 18
+    },
+    {
+      "id": "M19",
+      "stage": "league",
+      "start": 1248,
+      "court": 1,
+      "a": 2,
+      "b": 0,
+      "no": 19
+    },
+    {
+      "id": "M20",
+      "stage": "league",
+      "start": 1248,
+      "court": 2,
+      "a": 1,
+      "b": 3,
+      "no": 20
+    },
+    {
+      "id": "M21",
+      "stage": "league",
+      "start": 1260,
+      "court": 1,
+      "a": 3,
+      "b": 6,
+      "no": 21
+    },
+    {
+      "id": "SF1",
+      "stage": "SF1",
+      "start": 1272,
+      "court": 1
+    },
+    {
+      "id": "SF2",
+      "stage": "SF2",
+      "start": 1272,
+      "court": 2
+    },
+    {
+      "id": "F",
+      "stage": "F",
+      "start": 1284,
+      "court": 1
+    }
+  ],
+  "scores": {}
+}
